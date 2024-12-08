@@ -1,0 +1,30 @@
+.spacer{
+  flex:1 1 auto;
+}
+.header{
+  position:relative;
+  border-radius: 10px;
+  size:relative;
+  box-sizing:border-box;
+}
+.profile-button{
+  margin-right: 5px;
+  display: flex;
+}
+.title
+{
+  display: flex;
+}
+.title:hover{
+  cursor:pointer;
+}
+.btn{
+  padding: 5px 2px;
+  height: 50px;
+  width: 50px;
+  border-radius: 5px;
+  border-color: rgba(0,0,0,0.1);
+}
+.profile-icon{
+  padding: 5px 5px;
+}

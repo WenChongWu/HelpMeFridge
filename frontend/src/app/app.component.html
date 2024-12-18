@@ -4,9 +4,17 @@
 
   <!-- Body-Container -->
   <section class="body">
-    <app-table-background [title]="'Grocery List'"></app-table-background>
-    <app-table-background [title]="'Fridge Overview'"></app-table-background>
-    <app-table-background [title]="'Recipe Suggestions'"></app-table-background>
+    <app-table-background [title]="'Grocery List'">
+      <app-grocery-list></app-grocery-list>
+    </app-table-background>
+
+    <app-table-background [title]="'Fridge Overview'">
+      <app-fridge-list></app-fridge-list>
+    </app-table-background>
+
+    <app-table-background [title]="'Recipe Suggestions'">
+      <app-recipe-list></app-recipe-list>
+    </app-table-background>
   </section>
 </main>
 

@@ -1,0 +1,37 @@
+/* Hauptlayout */
+.main {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-color: #f5f5f5;
+  font-family: Arial, sans-serif;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+/* Header */
+app-header {
+  width: 100%;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+/* Body */
+.body {
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 20px;
+  box-sizing: border-box;
+  width: 100%;
+  gap: 20px;
+}
+
+/* Table-Background-Komponenten */
+app-table-background {
+  flex: 1;
+  max-width: calc(33.33% - 20px);
+  box-sizing: border-box;
+}

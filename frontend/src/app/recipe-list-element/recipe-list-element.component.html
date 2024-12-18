@@ -1,0 +1,5 @@
+<div class="recipe-card">
+  <h2>{{ recipe.name }}</h2>
+  <p>Ingredients: {{ recipe.ingredients.join(', ') }}</p>
+  <button (click)="cookRecipe()">Cook Recipe</button>
+</div>

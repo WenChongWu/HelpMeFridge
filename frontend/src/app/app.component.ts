@@ -11,4 +11,8 @@ import { TableBackgroundComponent} from './table-background/table-background.com
 })
 export class AppComponent {
   title = 'HelpMeFridge';
+  recipes = [
+    { name: 'Cheesy Spinach Omelette', ingredients: ['Eggs', 'Spinach', 'Cheese', 'Butter'] },
+    { name: 'Carrot and Cheese Fritters', ingredients: ['Chicken', 'Tortillas', 'Avocado', 'Salsa'] },
+  ];
 }

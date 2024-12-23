@@ -1,1 +1,6 @@
-<p>grocery-list works!</p>
+<div>
+  <app-list-item-with-button
+    *ngFor="let grocery of groceries"
+    [grocery]="grocery">
+  </app-list-item-with-button>
+</div>

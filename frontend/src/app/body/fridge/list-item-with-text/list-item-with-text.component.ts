@@ -9,10 +9,6 @@ import { Component, Input} from '@angular/core';
 
 export class ListItemWithTextComponent {
 
-  @Input() ingredientName !: string;
-  @Input() ingredientAmount !: string;
-  @Input() ingredientUnit !: string;
-  @Input() expiryDate !: string;
-
+  @Input() item !: { ingredientName: string, ingredientAmount: number, ingredientUnit: string, expiryDate: string };
 
 }

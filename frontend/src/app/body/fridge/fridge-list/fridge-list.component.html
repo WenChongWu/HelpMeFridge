@@ -1,1 +1,6 @@
-<p>fridge-list works!</p>
+<div>
+  <app-list-item-with-text
+    *ngFor="let item of items"
+    [item]="item">
+  </app-list-item-with-text>
+</div>

@@ -28,6 +28,7 @@ vscode
 !.vscode/launch.json
 !.vscode/extensions.json
 .history/*
+angular.json
 
 # Miscellaneous
 /.angular/cache

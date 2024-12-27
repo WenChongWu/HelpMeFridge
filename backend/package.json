@@ -2,15 +2,17 @@
   "name": "backend",
   "version": "1.0.0",
   "description": "Backend in ExpressJS WebTech",
-  "main": "main.js",
+  "main": "app.js",
   "scripts": {
-    "main": "node main.js",
+    "main": "node server.js",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "author": "",
   "license": "ISC",
   "dependencies": {
     "backend": "file:",
-    "express": "^4.21.1"
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "mongoose": "^8.9.2"
   }
 }

@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, Output } from '@angular/core';
 import {NgForOf} from '@angular/common';
 import {RecipeListElementComponent} from '../recipe-list-element/recipe-list-element.component';
 
@@ -23,4 +23,6 @@ export class RecipeListComponent implements OnInit {
       { name: 'Carrot and Cheese Fritters', ingredients: ['Carrot', 'Cheese', 'Flour', 'Eggs'] },
     ];
   }
+
+
 }

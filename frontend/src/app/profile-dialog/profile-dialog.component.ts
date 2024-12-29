@@ -20,6 +20,7 @@ export class ProfileDialogComponent {
   openDialog: HTMLElement | null = null;
   closeDialog: HTMLElement | null = null;
   @Input() label: string = 'Login';
+
   // listening to the button for actions
   @Output() buttonClick = new EventEmitter<void>();
 
@@ -31,6 +32,7 @@ export class ProfileDialogComponent {
     this.dialog = document.getElementById('my-dialog') as HTMLDialogElement;
     this.openDialog = document.getElementById('openDialog');
     this.closeDialog = document.getElementById('closeDialog');
+    
     if (this.openDialog && this.dialog) {
       this.openDialog.addEventListener('click', () => {
         this.dialog?.showModal();

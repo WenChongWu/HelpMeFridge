@@ -20,6 +20,7 @@ export class ProfileDialogComponent {
   openDialog: HTMLElement | null = null;
   closeDialog: HTMLElement | null = null;
   @Input() label: string = 'Login';
+
   // listening to the button for actions
   @Output() buttonClick = new EventEmitter<void>();
 
@@ -27,6 +28,7 @@ export class ProfileDialogComponent {
   handleClick() {
     this.buttonClick.emit();
   };
+  
   ngAfterViewInit() {
     this.dialog = document.getElementById('my-dialog') as HTMLDialogElement;
     this.openDialog = document.getElementById('openDialog');

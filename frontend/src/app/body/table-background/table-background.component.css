@@ -15,3 +15,69 @@
   color: #333;
   font-weight: bold;
 }
+
+.header-container{
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.addButton{
+
+  margin: 0 0 10px;
+  color:#ffffff;
+  
+  background-color: #4e5dff;
+  border: none; 
+  padding: 4px 10px;
+  border-radius: 6px;
+  cursor: pointer; 
+  font-size: 12px;
+  font-weight: bold;
+  margin-right: 12px;
+
+}
+
+.addButton:hover{
+  background-color: #3c4dcc; 
+  box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.2);
+  
+
+}
+
+form {
+  display: flex;
+  flex-direction: column; /* Stack elements vertically */
+}
+
+form label {
+  font-weight: bold;
+  margin-bottom: 0.5rem; /* Space between label and input */
+}
+
+form input {
+  padding: 0.5rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  width: 100%; /* Ensure the inputs take the full width */
+  box-sizing: border-box; /* Include padding in width calculation */
+}
+
+.form-actions{
+  margin-top:10px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.form-actions button{
+  background-color: #5664f5;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: bolder; 
+}
+
+

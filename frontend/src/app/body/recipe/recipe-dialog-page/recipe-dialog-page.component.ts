@@ -19,11 +19,12 @@ export class RecipeDialogPageComponent {
   @ViewChild('openButton') openButtonRef!: ElementRef<HTMLElement>;
   @ViewChild('closeButton') closeButtonRef!: ElementRef<HTMLElement>;
 
+  
   cookRecipe(): void {
     this.cookRecipeClick.emit();
   }
 
-  ngAfterViewInit(): void {
+  ngAfterViewInit() {
     const dialog = this.dialogRef.nativeElement;
     const openButton = this.openButtonRef.nativeElement;
     const closeButton = this.closeButtonRef.nativeElement;
@@ -32,34 +33,6 @@ export class RecipeDialogPageComponent {
     closeButton.addEventListener('click', () => dialog.close());
   }
 
-  /*
-  dialog: HTMLDialogElement | null = null;
-  openDialog: HTMLElement | null = null;
-  closeDialog: HTMLElement | null = null;
-
-  @Input() recipe2!: { name: string; ingredients: string[] };
-
-  cookRecipe() : void{
-    this.cookRecipeClick.emit();
-  }
-
-  ngAfterViewInit() : void {
-    this.dialog = document.querySelector(".recipeDialog") as HTMLDialogElement;
-    this.openDialog = document.querySelector('.openDialog2');
-    this.closeDialog = document.querySelector('.closeDialog2');
-
-    if (this.openDialog && this.dialog) {
-      this.openDialog.addEventListener('click', () => {
-        this.dialog?.showModal();
-      });
-    }
-    if (this.closeDialog && this.dialog){
-      this.closeDialog.addEventListener('click', () => {
-        this.dialog?.close();
-      })
-    }
-
-  }
-  */
+  
 
 }

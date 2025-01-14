@@ -2,7 +2,7 @@
   "name": "backend",
   "version": "1.0.0",
   "description": "Backend in ExpressJS WebTech",
-  "main": "app.js",
+  "start": "app.js",
   "scripts": {
     "main": "node server.js",
     "test": "echo \"Error: no test specified\" && exit 1"
@@ -11,8 +11,12 @@
   "license": "ISC",
   "dependencies": {
     "backend": "file:",
+    "bcrypt": "^5.1.1",
     "dotenv": "^16.4.7",
     "express": "^4.21.2",
-    "mongoose": "^8.9.2"
+    "jsonwebtoken": "^9.0.2",
+    "mongoose": "^8.9.2",
+    "node-fetch": "^3.3.2",
+    "openai": "^4.78.1"
   }
 }

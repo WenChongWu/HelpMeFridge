@@ -1,22 +1,29 @@
 const express = require('express');
 const connectDB = require('./config/database');
+require('dotenv').config();
 
 const app = express();
 
 // Middleware
-app.use(express.json())
+app.use(express.json()); // Parse JSON bodies
 
-// Routen
+// Routes
+const userRoutes = require('./routes/userRoutes');
+app.use('/api', userRoutes);
 
-// Fehlerbehandlung
+const itemRoutes = require('./routes/itemRoutes');
+app.use('/api', itemRoutes);
 
-// MongoDB verbinden
+const recipeRoutes = require('./routes/recipeRoutes');
+app.use('/api', recipeRoutes);
 
-connectDB().then(r => {
-    console.log('MongoDB connected successfully!');
-}).catch(e => {
-    console.error('MongoDB connection failed:', e.message);
-    process.exit(1);
+// Connect to MongoDB
+connectDB();
+
+// Error handling middleware
+app.use((err, req, res, next) => {
+    console.error(err.stack);
+    res.status(500).json({ message: 'Something went wrong!' });
 });
 
 module.exports = app;

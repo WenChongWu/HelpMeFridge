@@ -4,15 +4,15 @@
 
   <!-- Body-Container -->
   <section class="body">
-    <app-table-background [title]="'Grocery List'">
+    <app-table-background [title]="'Grocery List'" [dialogType] = "'grocery'" >
       <app-grocery-list></app-grocery-list>
     </app-table-background>
 
-    <app-table-background [title]="'Fridge Overview'">
+    <app-table-background [title]="'Fridge Overview'" [dialogType] = "'fridge'">
       <app-fridge-list></app-fridge-list>
     </app-table-background>
 
-    <app-table-background [title]="'Recipe Suggestions'">
+    <app-table-background [title]="'Recipe Suggestions'" [dialogType] = "'recipe'">
       <app-recipe-list></app-recipe-list>
     </app-table-background>
   </section>

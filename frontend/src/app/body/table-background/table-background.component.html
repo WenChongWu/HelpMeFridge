@@ -1,7 +1,34 @@
 <div class="table-background-container">
-  <h2 class="table-background-title">{{ title }}</h2>
 
+  <div class = "header-container">
+    <h2 class="table-background-title">{{ title }}</h2>
+    <div *ngIf="dialogType != 'recipe'">
+      <button #AddItemButton class = "addButton" (click) = "onAddItemClick()">Add Item</button>
+    </div>
+  </div>
+  
   <div class="table-content">
     <ng-content></ng-content>
   </div>
+
+
 </div>
+
+
+<dialog #dialogGrocery class="recipeDialog">
+
+  <h2>Add Grocery Item</h2>
+
+  <form>
+    <input type="text" id="name" placeholder="Enter name" required />
+    <input type="number" id="amount"  placeholder="Enter amount" required />
+    <input type="text" id = "unit" placeholder="Enter unit" required />
+  </form>
+  
+  <div class="form-actions">
+    <button class = "closeButton" #closeButtonGrocery (click) = "closeGroceryDialog()" class="closeDialog2">Close</button>
+    <button type="button" class="submitButton" (click)="submitGrocery()">Submit</button>
+
+  </div>
+
+</dialog>

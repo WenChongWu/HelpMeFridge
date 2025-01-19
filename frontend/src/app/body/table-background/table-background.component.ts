@@ -13,12 +13,12 @@ export class TableBackgroundComponent {
 
   @Input() title: string = 'Default Title';
   @Input() items = [];
-  @Input() dialogType!: string; 
-  
+  @Input() dialogType!: string;
+
   constructor(private sharedService: SharedServiceGroceryComponent) {}
 
   @ViewChild('dialogGrocery') dialogGrocery !: ElementRef<HTMLDialogElement>;
-  @ViewChild('closeButtonGrocery') closeButtonGrocery !: ElementRef<HTMLElement>; 
+  @ViewChild('closeButtonGrocery') closeButtonGrocery !: ElementRef<HTMLElement>;
   @ViewChild('AddItemButton') addItemButton !: ElementRef<HTMLElement> ;
 
   @Output() submitGroceryEvent = new EventEmitter<{ ingredientName: string; amount: number; unit: string }>();
@@ -36,7 +36,7 @@ export class TableBackgroundComponent {
     this.dialogGrocery.nativeElement.close();
 
   }
-  
+
   submitGrocery() : void{
 
     const tname = (document.getElementById("name") as HTMLInputElement)?.value;
@@ -50,14 +50,15 @@ export class TableBackgroundComponent {
       this.sharedService.addVariables(groceryItem);
       this.dialogGrocery.nativeElement.close();
 
+      // send item to backend
 
     }
 
-    
+
 
   }
- 
- 
+
+
 
 
 }

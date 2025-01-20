@@ -2,9 +2,6 @@ import { Component, Input, Output, EventEmitter, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { MatIcon } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
-import { HttpClient } from '@angular/common/http';
-import { WebrequestService } from '../../service/webrequest.service';
-import {} from '../../service/auth.service';
 
 @Component({
   selector: 'app-profile-dialog',

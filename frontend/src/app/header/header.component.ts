@@ -6,7 +6,7 @@ import { MatToolbarModule } from '@angular/material/toolbar';
 import { FormsModule } from '@angular/forms';
 import {MatFormFieldModule} from '@angular/material/form-field';
 import {MatInputModule} from '@angular/material/input';
-import { ProfileDialogComponent } from '../profile-dialog/profile-dialog.component';
+import { ProfileDialogComponent } from '../login/profile-dialog/profile-dialog.component';
 
 @Component({
   selector: 'app-header',
@@ -21,5 +21,5 @@ import { ProfileDialogComponent } from '../profile-dialog/profile-dialog.compone
   styleUrl: './header.component.css'
 })
 export class HeaderComponent {
-  
+
 }

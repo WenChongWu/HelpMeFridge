@@ -1,7 +1,13 @@
 import fetch, { RequestInit, Response } from 'node-fetch';
 import {getProfileResp, loginUserResp, registerUserResp} from '../models/User';
 
+
 const base_url = "http://localhost:3000/api"
+
+// * This is not a good practice, but for the sake of simplicity, we will use it
+// * For cookie, we need to restructure the code to use the cookie library
+// * For now, we will use this global variable
+let authToken: string = '';
 
 export async function registerUser(username: string, email: string, password: string): Promise<registerUserResp> {
   const url = `${base_url}/register`;
@@ -16,6 +22,8 @@ export async function registerUser(username: string, email: string, password: st
     if (!response.ok) {
       throw new Error('Failed to register user');
     }
+    const responseJSON = await response.json() as registerUserResp;
+    authToken = responseJSON.token;
     return await response.json() as Promise<registerUserResp>;
   } catch (error) {
     console.error(`Error on registerUser: ${error}`);
@@ -36,7 +44,9 @@ export async function loginUser(email: string, password: string): Promise<loginU
     if (!response.ok) {
       throw new Error('Failed to login user');
     }
-    return await response.json() as Promise<loginUserResp>;
+    const responseJSON = await response.json() as registerUserResp;
+    authToken = responseJSON.token;
+    return await response.json() as Promise<registerUserResp>;
   } catch (error) {
     console.error(`Error on loginUser: ${error}`);
     throw error;
@@ -65,3 +75,14 @@ export async function getUserInfo(token: string): Promise<getProfileResp> {
     throw error;
   }
 }
+
+export function getAuthToken(): string{
+  return authToken || '';
+}
+
+export function deleteAuthToken(): void {
+  authToken = '';
+}
+
+
+

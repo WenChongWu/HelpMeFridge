@@ -1,6 +1,8 @@
 import {Component, OnInit} from '@angular/core';
 import {NgForOf} from '@angular/common';
 import { ListItemWithTextComponent } from '../list-item-with-text/list-item-with-text.component';
+import { SharedServiceFridgeComponent } from '../shared-service-fridge/shared-service-fridge.component';
+import { Subscription } from 'rxjs';
 
 @Component({
   selector: 'app-fridge-list',
@@ -10,7 +12,11 @@ import { ListItemWithTextComponent } from '../list-item-with-text/list-item-with
 })
 export class FridgeListComponent implements OnInit  {
   items: { ingredientName: string, ingredientAmount: number, ingredientUnit: string, expiryDate: string }[] = [];
+  sharedArray: any[] = []; 
+  private sharedArraySubscription!: Subscription;
 
+  constructor(private sharedService: SharedServiceFridgeComponent) {}
+  
   ngOnInit(): void {
     this.items = [
       { ingredientName: 'Milk', ingredientAmount: 1, ingredientUnit: 'litre', expiryDate: '2021-12-01' },
@@ -19,5 +25,24 @@ export class FridgeListComponent implements OnInit  {
       { ingredientName: 'Butter', ingredientAmount: 250, ingredientUnit: 'grams', expiryDate: '2021-12-15' },
       { ingredientName: 'Bread', ingredientAmount: 1, ingredientUnit: 'loaf', expiryDate: '2021-12-20' },
     ]
+
+    this.sharedArraySubscription = this.sharedService.getSharedArrayObservable().subscribe(sharedData =>
+      {
+        if (sharedData.length > 0) {
+          this.processSharedData(sharedData);
+        }
+      }
+      );
   }
+
+  processSharedData(sharedData: any[]) {
+    this.items.push(...sharedData);
+    this.sharedService.clearArray();
+  }
+  ngOnDestroy() {
+    if (this.sharedArraySubscription) {
+      this.sharedArraySubscription.unsubscribe();
+    }
+  }
+
 }

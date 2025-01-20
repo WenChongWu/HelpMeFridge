@@ -37,36 +37,9 @@ export class GroceryListComponent implements OnInit  {
     });
   }
 
-  onAddItem(dialogType: string) {
-    switch (dialogType) {
-      case 'grocery':
-        this.openGroceryDialog();
-        break;
-      case 'fridge':
-        this.openFridgeDialog();
-        break;
-      case 'recipe':
-        this.openRecipeDialog();
-        break;
-      default:
-        console.error('Unknown dialog type:', dialogType);
-    }
-  }
+  
 
-  openGroceryDialog() {
-    console.log('Opening Grocery Dialog...');
-    // Logic to open Grocery dialog (e.g., MatDialog or a custom modal)
-  }
 
-  openFridgeDialog() {
-    console.log('Opening Fridge Dialog...');
-    // Logic to open Fridge dialog
-  }
-
-  openRecipeDialog() {
-    console.log('Opening Recipe Dialog...');
-    // Logic to open Recipe dialog
-  }
 
   processSharedData(sharedData: any[]) {
     this.groceries.push(...sharedData);

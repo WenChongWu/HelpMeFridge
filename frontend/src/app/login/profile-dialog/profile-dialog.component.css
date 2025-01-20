@@ -1,0 +1,47 @@
+button {
+  padding: 8px 15px;
+  border-radius: 5px;
+  margin: 5px;
+  border: 1px solid rgba(0, 0, 0, 0.3);
+  cursor: pointer;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.form-actions .right-buttons {
+  display: flex;
+  gap: 1px;
+}
+
+#openDialog {
+  height: 50px;
+  width: 50px;
+  padding: 5px;
+  border-radius: 5px;
+  border-color: rgba(0, 0, 0, 0.3);
+  background-color: white;
+  cursor: pointer;
+}
+
+#my-dialog {
+  padding: 20px;
+  width: 35%;
+  border-radius: 5px;
+  background-color: rgb(250, 249, 253);
+}
+
+#my-dialog form {
+  display: flex;
+  flex-direction: column;
+  gap: 0px;
+}
+
+
+#closeDialog {
+  margin-right: auto;
+  margin-left: 0px;
+}

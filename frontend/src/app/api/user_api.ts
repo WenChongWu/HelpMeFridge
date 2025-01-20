@@ -1,7 +1,7 @@
 import fetch, { RequestInit, Response } from 'node-fetch';
-import {getProfileResp, loginUserResp, registerUserResp} from './user_model';
+import {getProfileResp, loginUserResp, registerUserResp} from '../models/User';
 
-const base_url = "http://localhost:5000/api"
+const base_url = "http://localhost:3000/api"
 
 export async function registerUser(username: string, email: string, password: string): Promise<registerUserResp> {
   const url = `${base_url}/register`;

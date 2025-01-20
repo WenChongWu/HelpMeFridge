@@ -1,4 +1,4 @@
-export interface user {
+export interface User {
   "id": string,
   "username": string,
   "email": string
@@ -7,12 +7,12 @@ export interface user {
 export interface registerUserResp {
   "message": string,
   "token": string,
-  "user": user
+  "user": User
 }
 
 export type loginUserResp = registerUserResp;
 
 export interface getProfileResp {
   "message": string,
-  "user": user
+  "user": User
 }

@@ -1,6 +1,7 @@
 import { Component } from '@angular/core';
 import { Injectable } from '@angular/core';
 import { Subject } from 'rxjs';
+import {HttpClient} from '@angular/common/http';
 
 @Injectable({
   providedIn: 'root'
@@ -23,12 +24,12 @@ export class SharedServiceGroceryComponent {
     this.sharedArraySubject.next([...this.sharedArray]);
   }
 
- 
+
   getArray() {
     return [...this.sharedArray];
   }
   clearArray() {
-    this.sharedArray = []; 
+    this.sharedArray = [];
     this.sharedArraySubject.next([...this.sharedArray]);
   }
   getSharedArrayObservable() {

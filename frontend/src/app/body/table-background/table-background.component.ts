@@ -57,7 +57,7 @@ export class TableBackgroundComponent implements AfterViewInit{
     this.dialogFridge.nativeElement.close();
 
   }
-  
+
   submitGrocery() : void{
 
     const tname = (document.getElementById("name") as HTMLInputElement)?.value;
@@ -77,6 +77,7 @@ export class TableBackgroundComponent implements AfterViewInit{
       (document.getElementById("unit") as HTMLInputElement).value = '';
       (document.getElementById("date") as HTMLInputElement).value = '';
 
+      // send item to backend
 
     }
 

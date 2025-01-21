@@ -1,0 +1,25 @@
+<div class="container">
+  <div class="profile-icon" (click)="toggleMenu()">
+    <mat-icon>account_circle</mat-icon>
+  </div>
+
+  <div class="popup-menu" *ngIf="isMenuVisible">
+    <!-- Header -->
+    <div class="popup-header">
+      <div class="profile-info">
+        <div class="profile-picture">
+          <mat-icon>account_circle</mat-icon>
+        </div>
+        <div class="user-details">
+          <h3>{{user.username}}</h3>
+          <p>{{user.email}}</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Optionen -->
+    <div class="popup-section">
+      <button class = "menu-item" (click)="logout()">Logout</button>
+    </div>
+  </div>
+</div>

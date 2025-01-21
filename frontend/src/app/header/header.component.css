@@ -28,13 +28,4 @@
 .title:hover{
   cursor:pointer;
 }
-#openDialog{
-  padding: 5px 2px;
-  height: 50px;
-  width: 50px;
-  border-radius: 5px;
-  border-color: rgba(0,0,0,0.1);
-}
-.profile-icon{
-  padding: 5px 5px;
-}
+

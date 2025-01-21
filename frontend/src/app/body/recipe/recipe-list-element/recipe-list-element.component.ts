@@ -8,5 +8,5 @@ import { RecipeDialogPageComponent } from '../recipe-dialog-page/recipe-dialog-p
 })
 export class RecipeListElementComponent {
   @Input() recipe!: { name: string; ingredients: string[] };
- 
+
 }

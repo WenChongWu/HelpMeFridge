@@ -1,0 +1,27 @@
+/* Container to position the button on the top-right */
+.generate-button-container {
+  display: flex;
+  justify-content: flex-end; /* Aligns the button to the right */
+  align-items: center;       /* Ensures vertical alignment if needed */
+  margin-bottom: 10px;       /* Adjust spacing as needed */
+  padding-right: 12px;       /* Adds spacing from the right edge */
+}
+
+/* Copy of your .addButton styles */
+.addButton {
+  margin: 0 0 10px;
+  color: #ffffff;
+  background-color: #4e5dff;
+  border: none;
+  padding: 4px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: bold;
+  margin-right: 12px;
+}
+
+.addButton:hover {
+  background-color: #3c4dcc;
+  box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.2);
+}

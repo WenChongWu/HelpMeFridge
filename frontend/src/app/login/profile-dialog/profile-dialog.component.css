@@ -27,14 +27,25 @@ button {
   cursor: pointer;
 }
 
-#my-dialog {
+#login-dialog {
+  padding: 20px;
+  width: 35%;
+  border-radius: 5px;
+  background-color: rgb(250, 249, 253);
+}
+#register-dialog {
   padding: 20px;
   width: 35%;
   border-radius: 5px;
   background-color: rgb(250, 249, 253);
 }
 
-#my-dialog form {
+#login-dialog form {
+  display: flex;
+  flex-direction: column;
+  gap: 0px;
+}
+#register-dialog form {
   display: flex;
   flex-direction: column;
   gap: 0px;
@@ -45,3 +56,4 @@ button {
   margin-right: auto;
   margin-left: 0px;
 }
+

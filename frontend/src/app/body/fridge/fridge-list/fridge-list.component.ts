@@ -3,6 +3,7 @@ import {NgForOf} from '@angular/common';
 import { ListItemWithTextComponent } from '../list-item-with-text/list-item-with-text.component';
 import { SharedServiceFridgeComponent } from '../shared-service-fridge/shared-service-fridge.component';
 import { Subscription } from 'rxjs';
+import { SharedServiceAddItemToFridgeComponent } from '../shared-service-add-item-to-fridge/shared-service-add-item-to-fridge.component';
 
 @Component({
   selector: 'app-fridge-list',
@@ -12,10 +13,14 @@ import { Subscription } from 'rxjs';
 })
 export class FridgeListComponent implements OnInit  {
   items: { ingredientName: string, ingredientAmount: number, ingredientUnit: string, expiryDate: string }[] = [];
+  
   sharedArray: any[] = []; 
   private sharedArraySubscription!: Subscription;
 
-  constructor(private sharedService: SharedServiceFridgeComponent) {}
+  sharedArrayAddToFridge : any[] = [];
+  private sharedArraySubscriptionAddToFridge !: Subscription;
+
+  constructor(private sharedService: SharedServiceFridgeComponent, private sharedServiceAddToFridge : SharedServiceAddItemToFridgeComponent) {}
   
   ngOnInit(): void {
     this.items = [
@@ -32,16 +37,36 @@ export class FridgeListComponent implements OnInit  {
           this.processSharedData(sharedData);
         }
       }
-      );
+    );
+
+    this.sharedArraySubscriptionAddToFridge = this.sharedServiceAddToFridge.getSharedArrayObservable().subscribe(sharedData =>
+    {
+      if (sharedData.length > 0) {
+        this.processSharedDataAddToFridge(sharedData);
+      }
+    }
+    )
+
+
   }
 
   processSharedData(sharedData: any[]) {
     this.items.push(...sharedData);
     this.sharedService.clearArray();
   }
+
+  processSharedDataAddToFridge(sharedData: any[]) {
+    this.items.push(...sharedData);
+    this.sharedServiceAddToFridge.clearArray();
+  }
+
   ngOnDestroy() {
     if (this.sharedArraySubscription) {
       this.sharedArraySubscription.unsubscribe();
+    }
+
+    if (this.sharedArraySubscriptionAddToFridge){
+      this.sharedArraySubscriptionAddToFridge.unsubscribe();
     }
   }
 

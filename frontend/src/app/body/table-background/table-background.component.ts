@@ -1,16 +1,14 @@
 import { Input,Component, AfterViewInit, ViewChild, ElementRef, viewChild, EventEmitter,Output } from '@angular/core';
-import { AddItemGroceryItemDialogComponent } from '../grocery/add-item-grocery-item-dialog/add-item-grocery-item-dialog.component';
+//import { AddItemGroceryItemDialogComponent } from '../grocery/add-item-grocery-item-dialog/add-item-grocery-item-dialog.component';
 import {NgIf} from '@angular/common';
 import { OutletContext } from '@angular/router';
 import { SharedServiceGroceryComponent } from '../grocery/shared-service-grocery/shared-service-grocery.component';
 import { SharedServiceFridgeComponent } from '../fridge/shared-service-fridge/shared-service-fridge.component';
 
-
-
 @Component({
   selector: 'app-table-background',
   templateUrl: './table-background.component.html',
-  imports: [AddItemGroceryItemDialogComponent, NgIf ],
+  imports: [NgIf ],
   styleUrls: ['./table-background.component.css']
 })
 export class TableBackgroundComponent implements AfterViewInit{
@@ -22,6 +20,7 @@ export class TableBackgroundComponent implements AfterViewInit{
   constructor(private sharedService: SharedServiceGroceryComponent, private sharedServiceFridge: SharedServiceFridgeComponent) {}
 
   ngAfterViewInit() {}
+
   @ViewChild('nameFridge') nameFridge!: ElementRef<HTMLInputElement>;
   @ViewChild('amountFridge') amountFridge!: ElementRef<HTMLInputElement>;
   @ViewChild('unitFridge') unitFridge!: ElementRef<HTMLInputElement>;
@@ -66,10 +65,17 @@ export class TableBackgroundComponent implements AfterViewInit{
     const tunit = (document.getElementById("unit") as HTMLInputElement)?.value;
 
     if(tamount && tunit && tname){
+
+      
+
       const groceryItem = {ingredientName : tname, amount : parseInt(tamount,10), unit : tunit};
       this.submitGroceryEvent.emit(groceryItem);
       this.sharedService.addVariables(groceryItem);
       this.dialogGrocery.nativeElement.close();
+      (document.getElementById("name") as HTMLInputElement).value = '';
+      (document.getElementById("amount") as HTMLInputElement).value = '';
+      (document.getElementById("unit") as HTMLInputElement).value = '';
+      (document.getElementById("date") as HTMLInputElement).value = '';
 
 
     }
@@ -101,7 +107,11 @@ export class TableBackgroundComponent implements AfterViewInit{
       this.submitFridgeEvent.emit(fridgeItem);
       this.sharedServiceFridge.addVariables(fridgeItem);
       this.closeFridgeDialog();
-
+      
+      this.amountFridge.nativeElement.value = '';
+      this.nameFridge.nativeElement.value   = '';
+      this.unitFridge.nativeElement.value   = '';
+      this.dateFridge.nativeElement.value   = '';
     }
 
   }

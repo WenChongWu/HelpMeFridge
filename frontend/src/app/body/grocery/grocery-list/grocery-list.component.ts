@@ -3,7 +3,7 @@ import {NgForOf} from '@angular/common';
 import {ListItemWithButtonComponent} from '../list-item-with-button/list-item-with-button.component';
 import { SharedServiceGroceryComponent } from '../shared-service-grocery/shared-service-grocery.component';
 import { Subscription } from 'rxjs';
-
+import { SharedServiceAddItemToFridgeComponent } from '../../fridge/shared-service-add-item-to-fridge/shared-service-add-item-to-fridge.component';
 
 @Component({
   selector: 'app-grocery-list',
@@ -21,7 +21,7 @@ export class GroceryListComponent implements OnInit  {
   groceries: { ingredientName: string; amount: number; unit: string }[] = [];
   private sharedArraySubscription!: Subscription;
 
-  constructor(private sharedService: SharedServiceGroceryComponent) {}
+  constructor(private sharedService: SharedServiceGroceryComponent){}//, private sharedServiceAddToFridge:  SharedServiceAddItemToFridgeComponent) {}
   ngOnInit(): void {
     this.groceries = [
       { ingredientName: 'Apples', amount: 3, unit: 'pieces' },
@@ -38,7 +38,9 @@ export class GroceryListComponent implements OnInit  {
   }
 
   
-
+  removeGroceryItem(index: number): void {
+    this.groceries.splice(index, 1); // Remove the item at the given index
+  }
 
 
   processSharedData(sharedData: any[]) {

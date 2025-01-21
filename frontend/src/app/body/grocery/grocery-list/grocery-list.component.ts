@@ -38,9 +38,7 @@ export class GroceryListComponent implements OnInit  {
   }
 
   
-  removeGroceryItem(index: number): void {
-    this.groceries.splice(index, 1); // Remove the item at the given index
-  }
+
 
 
   processSharedData(sharedData: any[]) {
@@ -52,5 +50,9 @@ export class GroceryListComponent implements OnInit  {
     if (this.sharedArraySubscription) {
       this.sharedArraySubscription.unsubscribe();
     }
+  }
+
+  removeGroceryItem(index: number): void {
+    this.groceries.splice(index, 1);  // Remove the grocery item at the given index
   }
 }

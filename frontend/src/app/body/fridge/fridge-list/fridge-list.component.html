@@ -1,6 +1,7 @@
 <div>
   <app-list-item-with-text
-    *ngFor="let item of items"
-    [item]="item">
+    *ngFor="let item of items; let i = index"
+    [item]="item"
+    (removeFridgeItemEvent) = "removeFridgeItem(i)">
   </app-list-item-with-text>
 </div>

@@ -1,4 +1,5 @@
 const express = require('express');
+const cors = require('cors');
 const connectDB = require('./config/database');
 require('dotenv').config();
 
@@ -6,6 +7,9 @@ const app = express();
 
 // Middleware
 app.use(express.json()); // Parse JSON bodies
+
+// Enable CORS
+app.use(cors());
 
 // Routes
 const userRoutes = require('./routes/userRoutes');

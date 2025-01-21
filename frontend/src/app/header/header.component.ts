@@ -7,7 +7,6 @@ import { FormsModule } from '@angular/forms';
 import {MatFormFieldModule} from '@angular/material/form-field';
 import {MatInputModule} from '@angular/material/input';
 import { ProfileDialogComponent } from '../login/profile-dialog/profile-dialog.component';
-import { ProfileMenuComponent } from "../login/profile-menu/profile-menu.component";
 @Component({
   selector: 'app-header',
   imports: [RouterLink,
@@ -18,7 +17,6 @@ import { ProfileMenuComponent } from "../login/profile-menu/profile-menu.compone
             MatFormFieldModule,
             MatInputModule,
             ProfileDialogComponent,
-            ProfileMenuComponent,
             ],
   templateUrl: './header.component.html',
   styleUrl: './header.component.css'

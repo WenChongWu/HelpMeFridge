@@ -2,8 +2,8 @@ import { Component, Input, Output, EventEmitter, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { MatIcon } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
-import { loginUser,registerUser } from '../../api/user_api';
-import { loginUserResp } from '../../models/User';
+import { loginUser,registerUser } from '../../../api/user_api';
+import {loginUserResp, registerUserResp} from '../../../api/models/User';
 
 @Component({
   selector: 'app-profile-dialog',
@@ -60,13 +60,32 @@ export class ProfileDialogComponent {
   }
 
   async login() {
-    let response = loginUser(this.user.username, this.user.password) as Promise<loginUserResp>;
-    if ((await response).message = "Login successful") {
+    let response: loginUserResp;
+    try {
+      response = await loginUser(this.user.email, this.user.password);
+    } catch (error) {
+      console.error(`Error on loginUser: ${error}`);
+      throw error;
+    }
+
+    if (response.message == "Login successful") {
       console.log("Login successful");
       alert("Login successful");
     }
   }
-  register(){
-    let response = registerUser(this.user.username, this.user.email, this.user.password);
+  async register(){
+    console.log(this.user);
+    let response: registerUserResp;
+    try {
+      response = await registerUser(this.user.username, this.user.email, this.user.password);
+      console.log(response);
+    } catch (error) {
+      console.error(`Error on registerUser: ${error}`);
+      throw error;
+    }
+    if (response.message == "User created successfully") {
+      console.log("User created successfully");
+      alert("User created successfully");
+    }
   }
 }

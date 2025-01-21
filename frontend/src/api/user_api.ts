@@ -1,4 +1,4 @@
-import {getProfileResp, loginUserResp, registerUserResp} from '../models/User';
+import {getProfileResp, loginUserResp, registerUserResp} from './models/User';
 
 
 const base_url = "http://localhost:3000/api"
@@ -23,7 +23,7 @@ export async function registerUser(username: string, email: string, password: st
     }
     const responseJSON = await response.json() as registerUserResp;
     authToken = responseJSON.token;
-    return await response.json() as Promise<registerUserResp>;
+    return responseJSON;
   } catch (error) {
     console.error(`Error on registerUser: ${error}`);
     throw error;
@@ -36,21 +36,23 @@ export async function loginUser(email: string, password: string): Promise<loginU
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ email, password })
-  }
+  };
 
   try {
     const response = await fetch(url, options);
     if (!response.ok) {
       throw new Error('Failed to login user');
     }
-    const responseJSON = await response.json() as registerUserResp;
+
+    const responseJSON = await response.json() as loginUserResp;
     authToken = responseJSON.token;
-    return await response.json() as Promise<registerUserResp>;
+    return responseJSON;
   } catch (error) {
     console.error(`Error on loginUser: ${error}`);
     throw error;
   }
 }
+
 
 
 export async function getUserInfo(token: string): Promise<getProfileResp> {

@@ -1,6 +1,4 @@
-import fetch, { RequestInit } from 'node-fetch';
-
-import { createItemResp, groceryItemListResp, allowdUnitsResp, deletItemResp, putItemResp} from '../models/Item';
+import { createItemResp, groceryItemListResp, allowdUnitsResp, deletItemResp, putItemResp} from './models/Item';
 
 const base_url = "http://localhost:3000/api"
 

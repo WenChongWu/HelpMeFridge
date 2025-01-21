@@ -1,10 +1,7 @@
-/* Container to position the button on the top-right */
 .generate-button-container {
   display: flex;
-  justify-content: flex-end; /* Aligns the button to the right */
-  align-items: center;       /* Ensures vertical alignment if needed */
-  margin-bottom: 10px;       /* Adjust spacing as needed */
-  padding-right: 12px;       /* Adds spacing from the right edge */
+  justify-content: flex-end; /* Align button to the right */
+  margin-bottom: 10px;
 }
 
 /* Copy of your .addButton styles */

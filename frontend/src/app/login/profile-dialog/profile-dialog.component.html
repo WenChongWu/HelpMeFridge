@@ -10,13 +10,13 @@
     <input id="email" type="email" required [(ngModel)]="user.email" name="email"> <br>
 
     <label for="password">Password:</label> <br>
-    <input id="password" type="password" required [(ngModel)]="user.password"> <br>
+    <input id="password" type="password" required [(ngModel)]="user.password" name="password"> <br>
 
     <div class="form-actions">
       <button id="closeDialog" (click)="logindialog?.close()">Cancel</button>
       <div class="right-buttons">
         <button id="open-register-dialog" type="button" (click)="handleClick(); logindialog?.close()"> Register</button>
-        <button id="login-btn" type="submit" (ngSubmit)="login()">Login</button>
+        <button id="login-btn" type="submit" (click)="login()">Login</button>
       </div>
     </div>
   </form>
@@ -27,13 +27,13 @@
   <p id="dialog-description">Please enter your credentials for registration.</p>
   <form>
     <label for="username">Username:</label> <br>
-    <input id="username" type="text" required> <br>
+    <input id="username" type="text" required [(ngModel)]="user.username" name="username"> <br>
 
     <label for="email">Email:</label> <br>
     <input id="email" name="email" type="email" required [(ngModel)]="user.email" /> <br>
 
     <label for="password">Password:</label> <br>
-    <input id="password" type="password" required [(ngModel)]="user.password"/> <br>
+    <input id="password" type="password" required [(ngModel)]="user.password" name="password"/> <br>
 
     <div class="form-actions">
       <button id="closeDialog" (click)="registerdialog?.close()">Cancel</button>
@@ -43,3 +43,4 @@
     </div>
   </form>
 </dialog>
+

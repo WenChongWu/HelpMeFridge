@@ -1,4 +1,3 @@
-import fetch, { RequestInit, Response } from 'node-fetch';
 import {getProfileResp, loginUserResp, registerUserResp} from '../models/User';
 
 
@@ -83,6 +82,7 @@ export function getAuthToken(): string{
 export function deleteAuthToken(): void {
   authToken = '';
 }
+
 
 
 

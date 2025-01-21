@@ -2,21 +2,29 @@ import { Component, Input, Output, EventEmitter, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { MatIcon } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
+import { loginUser,registerUser } from '../../api/user_api';
+import { loginUserResp } from '../../models/User';
 
 @Component({
   selector: 'app-profile-dialog',
-  imports: [FormsModule, MatIcon, MatButtonModule],
+  imports: [FormsModule,
+            MatIcon,
+            MatButtonModule],
   templateUrl: './profile-dialog.component.html',
   styleUrl: './profile-dialog.component.css'
 })
 export class ProfileDialogComponent {
 
-  user: {username: string, password: string} = {username: '', password: ''};
+  // * currently there is a bug with the icon button, you have to double click first time loading the page
+
+  user: {username: string, email: string, password: string} = {username: '', email: '', password: ''};
 
 
 
-  dialog: HTMLDialogElement | null = null;
+  logindialog: HTMLDialogElement | null = null;
+  registerdialog: HTMLDialogElement | null = null;
   openDialog: HTMLElement | null = null;
+  openregisterDialog: HTMLElement | null = null;
   closeDialog: HTMLElement | null = null;
   @Input() label: string = 'Login';
 
@@ -28,25 +36,37 @@ export class ProfileDialogComponent {
     this.buttonClick.emit();
   };
   ngAfterViewInit() {
-    this.dialog = document.getElementById('my-dialog') as HTMLDialogElement;
+    this.logindialog = document.getElementById('login-dialog') as HTMLDialogElement;
+    this.registerdialog = document.getElementById('register-dialog') as HTMLDialogElement;
     this.openDialog = document.getElementById('openDialog');
+    this.openregisterDialog = document.getElementById('open-register-dialog');
     this.closeDialog = document.getElementById('closeDialog');
 
-    if (this.openDialog && this.dialog) {
+    if (this.openDialog && this.logindialog) {
       this.openDialog.addEventListener('click', () => {
-        this.dialog?.showModal();
+        this.logindialog?.showModal();
       });
     }
-    if (this.closeDialog && this.dialog){
+    if (this.openregisterDialog && this.registerdialog) {
+      this.openregisterDialog.addEventListener('click', () => {
+        this.registerdialog?.showModal();
+      });
+    }
+    if (this.closeDialog && this.logindialog){
       this.closeDialog.addEventListener('click', () => {
-        this.dialog?.close();
+        this.logindialog?.close();
       })
     }
   }
-  login() {
-    // TODO: login logic
+
+  async login() {
+    let response = loginUser(this.user.username, this.user.password) as Promise<loginUserResp>;
+    if ((await response).message = "Login successful") {
+      console.log("Login successful");
+      alert("Login successful");
+    }
   }
   register(){
-    // TODO: register logic
+    let response = registerUser(this.user.username, this.user.email, this.user.password);
   }
 }

@@ -4,6 +4,8 @@ import { MatIcon } from '@angular/material/icon';
 // import ngif and ngfor
 import { NgIf } from '@angular/common';
 import { NgForOf } from '@angular/common';
+
+import { deleteAuthToken } from '../../api/user_api';
 @Component({
   selector: 'app-profile-menu',
   templateUrl: './profile-menu.component.html',
@@ -31,6 +33,6 @@ export class ProfileMenuComponent {
   }
 
   logout(): void {
-    //  TODO: logout logic
+    deleteAuthToken();
   }
 }

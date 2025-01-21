@@ -6,6 +6,10 @@ import { FridgeListComponent } from './body/fridge/fridge-list/fridge-list.compo
 import { RecipeListComponent } from './body/recipe/recipe-list/recipe-list.component';
 import {GroceryListComponent} from "./body/grocery/grocery-list/grocery-list.component";
 import { StartPageComponent } from "./start-page/start-page.component";
+import { getAuthToken } from './api/user_api';
+
+//import ngif
+import { NgIf } from '@angular/common';
 @Component({
   selector: 'app-root',
   imports: [RouterOutlet,
@@ -13,11 +17,15 @@ import { StartPageComponent } from "./start-page/start-page.component";
     TableBackgroundComponent,
     GroceryListComponent,
     FridgeListComponent,
-    RecipeListComponent, StartPageComponent],
+    RecipeListComponent,
+    StartPageComponent
+    ],
   templateUrl: './app.component.html',
   styleUrl: './app.component.css'
 })
 export class AppComponent {
   title = 'HelpMeFridge';
-
+  token = getAuthToken() || '';
+  isLogged = this.token !== '';
+  
 }

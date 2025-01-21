@@ -8,20 +8,18 @@ import {MatFormFieldModule} from '@angular/material/form-field';
 import {MatInputModule} from '@angular/material/input';
 import { ProfileDialogComponent } from '../login/profile-dialog/profile-dialog.component';
 import { ProfileMenuComponent } from "../login/profile-menu/profile-menu.component";
-import { RegistrationDialogComponent } from '../login/registration-dialog/registration-dialog.component';
-
 @Component({
   selector: 'app-header',
   imports: [RouterLink,
-    MatIconModule,
-    MatButtonModule,
-    MatToolbarModule,
-    FormsModule,
-    MatFormFieldModule,
-    MatInputModule,
-    ProfileDialogComponent,
-    ProfileMenuComponent,
-    RegistrationDialogComponent],
+            MatIconModule,
+            MatButtonModule,
+            MatToolbarModule,
+            FormsModule,
+            MatFormFieldModule,
+            MatInputModule,
+            ProfileDialogComponent,
+            ProfileMenuComponent,
+            ],
   templateUrl: './header.component.html',
   styleUrl: './header.component.css'
 })

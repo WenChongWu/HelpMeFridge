@@ -19,7 +19,6 @@ export class FridgeListComponent implements OnInit  {
 
   sharedArrayAddToFridge : any[] = [];
   private sharedArraySubscriptionAddToFridge !: Subscription;
-
   constructor(private sharedService: SharedServiceFridgeComponent, private sharedServiceAddToFridge : SharedServiceAddItemToFridgeComponent) {}
   
   ngOnInit(): void {
@@ -70,4 +69,7 @@ export class FridgeListComponent implements OnInit  {
     }
   }
 
+  removeFridgeItem(index: number): void {
+    this.items.splice(index, 1);  
+  }
 }

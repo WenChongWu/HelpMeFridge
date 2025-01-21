@@ -1,5 +1,11 @@
 <div class = "listItemWithButtonContainer">
    <span class = "ingredientDescription"> {{grocery.ingredientName}} - {{grocery.amount}}{{grocery.unit}}</span>
+
+   <button (click) = "removeItemGrocery()" class="delete-button" id="deleteButton">
+      <svg class="trash-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+        <path d="M3 6h18v2H3V6zm2 4v10c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V10H5zm10 10H9V10h6v10zm-3-16c-1.1 0-2-.9-2-2V2h4v2c0 1.1-.9 2-2 2z"/>
+      </svg>
+    </button>
    <button class = "addToFridgeButton" (click)="addToFridge()">Add To Fridge</button>
 
 </div>
@@ -20,3 +26,4 @@
    </div>
  
  </dialog>
+ 

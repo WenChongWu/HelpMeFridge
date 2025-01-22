@@ -3,10 +3,15 @@
   <div class="recipe-header">
     <h2 class="recipe-title">Recipe Suggestions</h2>
     <div class="recipe-actions">
-      <button class="recipe-generate-button" (click)="onGenerateClick()">
-        Generate
+      <button
+        class="generate-button"
+        (click)="onGenerateClick()"
+        [disabled]="isGenerating">
+        {{ isGenerating ? 'Generating...' : 'Generate' }}
       </button>
+      <div *ngIf="generateError" class="error">{{ generateError }}</div>
     </div>
   </div>
+
   <ng-content></ng-content>
 </div>

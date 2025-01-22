@@ -1,7 +1,14 @@
 <!-- recipe/recipe-list/recipe-list.component.html -->
-<div class="recipe-content">
+<div class="recipe-list">
+  <div *ngIf="isLoading" class="loading">Loading recipes...</div>
+  <div *ngIf="errorMessage" class="error">{{ errorMessage }}</div>
+
   <app-recipe-list-element
     *ngFor="let recipe of recipes"
     [recipe]="recipe">
   </app-recipe-list-element>
+
+  <div *ngIf="!isLoading && !errorMessage && recipes.length === 0" class="empty">
+    No recipes found. Click "Generate" to get suggestions!
+  </div>
 </div>

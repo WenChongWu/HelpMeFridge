@@ -1,16 +1,24 @@
 <!-- recipe/recipe-dialog-page/recipe-dialog-page.component.html -->
-<button class="openDialog2" (click)="cookRecipe()">Cook Recipe</button>
+<button class="openDialog2" (click)="openDialog()">Cook Recipe</button>
 
 <dialog class="recipeDialog" [open]="showDialog">
-  <h1 class="dialogTitle">{{recipe2.name}}</h1>
-  <span class="IngredientsHeader">Ingredients:</span>
-  <ol>
-    <li *ngFor="let ingredient of recipe2.ingredients">
-      {{ingredient}}
-    </li>
-  </ol>
+  <h1 class="dialogTitle">{{ recipe2.name }}</h1>
+  <div class="dialog-content">
+    <span class="IngredientsHeader">Ingredients:</span>
+    <ul>
+      <li *ngFor="let ingredient of recipe2.ingredients">
+        {{ ingredient }}
+      </li>
+    </ul>
 
-  <div class="form-actions">
-    <button class="closeDialog2" (click)="closeDialog()">Close</button>
+    <div class="expiry-date-section">
+      <label>Expiry Date:</label>
+      <input type="date" [(ngModel)]="expiryDate" required>
+    </div>
+
+    <div class="form-actions">
+      <button class="closeDialog2" (click)="closeDialog()">Close</button>
+      <button class="confirm-button" (click)="cookRecipe()">Confirm</button>
+    </div>
   </div>
 </dialog>

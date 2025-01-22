@@ -1,20 +1,64 @@
 /* recipe/recipe-list-element/recipe-list-element.component.css */
 .recipe-card {
-  border: 1px solid #ddd;
-  padding: 12px;
-  margin: 8px 0;
-  border-radius: 8px;
   background-color: white;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  border-radius: 8px;
+  padding: 15px;
+  margin-bottom: 12px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
 }
 
-.recipe-card h4 {
-  margin: 0 0 4px;
-  color: #333;
+.recipe-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
 }
 
-.recipe-card p {
-  color: #666;
+.recipe-details-button {
+  background-color: #4e5dff;
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.recipe-details-button:hover {
+  background-color: #3c4bff;
+  transform: translateY(-1px);
+}
+
+.recipe-dialog {
+  border: 2px solid #bcd4f7;
+  border-radius: 12px;
+  padding: 20px;
+  background: white;
+  min-width: 300px;
+  max-width: 600px;
+}
+
+.dialog-content {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.ingredients-section ul {
+  padding-left: 20px;
   margin: 0;
-  font-size: 0.9em;
+}
+
+.instructions-section {
+  line-height: 1.6;
+}
+
+.close-button {
+  align-self: flex-end;
+  padding: 8px 16px;
+  background-color: #f0f1ff;
+  color: #4e5dff;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
 }

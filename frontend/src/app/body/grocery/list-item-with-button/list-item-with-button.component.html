@@ -1,23 +1,25 @@
-<!-- list-item-with-button.component.html -->
-<div class = "listItemWithButtonContainer">
-   <span class = "ingredientDescription"> {{grocery.ingredientName}} - {{grocery.amount}}{{grocery.unit}}</span>
-   <button class = "addToFridgeButton" (click)="addToFridge()">Add To Fridge</button>
+<!-- grocery/list-item-with-button/list-item-with-button.component.html -->
+<div class="listItemWithButtonContainer">
+  <span class="ingredientDescription">
+    {{ grocery.name }} {{ grocery.amount }}{{ grocery.unit }}
+  </span>
+  <div class="action-buttons">
+    <button class="addToFridgeButton" (click)="showDialog = true">Add To Fridge</button>
+    <button class="delete-button" (click)="deleteItem()">
+      <svg class="delete-icon" viewBox="0 0 24 24">
+        <path fill="currentColor" d="M19,6.41L17.59,5L12,10.59L6.41,5L5,6.41L10.59,12L5,17.59L6.41,19L12,13.41L17.59,19L19,17.59L13.41,12L19,6.41Z"/>
+      </svg>
+    </button>
+  </div>
 
+  <dialog class="dialog" [open]="showDialog">
+    <h2>Add to Fridge</h2>
+    <form>
+      <input type="date" [(ngModel)]="expiryDate" placeholder="Expiry date" required name="date">
+    </form>
+    <div class="form-actions">
+      <button class="closeButton" (click)="closeDialog()">Cancel</button>
+      <button type="button" class="submitButton" (click)="submitAddToFridge()">Add</button>
+    </div>
+  </dialog>
 </div>
-
-
-<dialog #dialogAddToFridge class="dialog">
-
-   <h2>Add grocery item to fridge</h2>
-
-   <form>
-      <input type="text" #dateGrocery placeholder="Enter expiry date" required />
-   </form>
-
-   <div class="form-actions">
-     <button class = "closeButton" #closeButtonAddToFridge (click) = "closeAddToFridgeDialog()" class="closeDialog">Close</button>
-     <button type="button" class="submitButton" (click)="submitAddToFridge()">Submit</button>
-
-   </div>
-
- </dialog>

@@ -1,43 +1,65 @@
 // item_api.ts
 import { createItemResp, groceryItemListResp, allowdUnitsResp, deletItemResp, putItemResp} from './models/Item';
 import {getAuthToken} from './user_api';
+import { base_url } from './base_api';
 
-const base_url = "http://localhost:3000/api"
-
-export async function createItem(name: string, amount: number, unit: string, expiresAt: string, location: string): Promise<createItemResp> {
+export async function createItem(
+  name: string,
+  amount: number,
+  unit: string,
+  location: string,
+  expiresAt: string = ""
+): Promise<createItemResp> {
   const token = getAuthToken();
-  const url = `${base_url}/item`;
-  const options: RequestInit = {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      'Authorization': `Bearer ${token}`
-    },
-    body: JSON.stringify({ name, amount, unit, expiresAt, location })
-  }
+  const url = `${base_url}/item/create`;
 
+  const body: Record<string, any> = { name, amount, unit, location };
+
+  const options: RequestInit = {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${token}`,
+    },
+    body: JSON.stringify(body),
+  };
+
+  let response: Response;
   try {
-    const response = await fetch(url, options);
+    response = await fetch(url, options);
+
+    const rawResponse = await response.text();
+    console.log("Raw response from server:", rawResponse);
+
     if (!response.ok) {
-      throw new Error('Failed to create item');
+      let errorResponse;
+      try {
+        errorResponse = JSON.parse(rawResponse);
+      } catch (parseError) {
+        console.error("Failed to parse error response as JSON:", rawResponse);
+        throw new Error(`Server returned an invalid response: ${rawResponse}`);
+      }
+      console.error("Error response from server:", errorResponse);
+      throw new Error("Failed to create item");
     }
-    return await response.json() as Promise<createItemResp>;
+
+    return JSON.parse(rawResponse) as createItemResp;
   } catch (error) {
-    console.error(`Error on createItem: ${error}`);
+    console.error(`Error in createItem: ${error}`);
     throw error;
   }
 }
 
-export async function getGroceryItemList(): Promise<groceryItemListResp> {
-  const token = getAuthToken();
-  const url = `${base_url}/item/groceryList`;
-  const options: RequestInit = {
-    method: 'GET',
-    headers: {
-      'Content-Type': 'application/json',
-      'Authorization': `Bearer ${token}`
+  export async function getGroceryItemList(): Promise<groceryItemListResp> {
+    const token = getAuthToken();
+    const url = `${base_url}/item/groceryList`;
+    const options: RequestInit = {
+      method: 'GET',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${token}`
+      }
     }
-  }
 
   try {
     const response = await fetch(url, options);
@@ -120,7 +142,7 @@ export async function deleteItem(id: string): Promise<deletItemResp> {
   }
 }
 
-export async function putItem(id: string, amount: number, unit: string, expiresAt: string, location: string): Promise<putItemResp> {
+export async function putItem(id: string, name: string, amount: number, unit: string, location: string, expiresAt: string): Promise<putItemResp> {
   const token = getAuthToken();
   const url = `${base_url}/item/${id}`;
   const options: RequestInit = {
@@ -129,7 +151,7 @@ export async function putItem(id: string, amount: number, unit: string, expiresA
       'Content-Type': 'application/json',
       'Authorization': `Bearer ${token}`
     },
-    body: JSON.stringify({ amount, unit, expiresAt, location })
+    body: JSON.stringify({ name, amount, unit, expiresAt, location })
   }
 
   try {

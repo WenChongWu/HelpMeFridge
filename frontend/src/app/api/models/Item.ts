@@ -1,10 +1,11 @@
 // Item.ts
 export interface Item{
-  "id": string,
+  "name": string,
   "amount": number,
   "unit": string,
   "expiresAt": string,
   "location": string,
+  "_id": string,
   "__v": number,
 }
 
@@ -13,13 +14,9 @@ export interface createItemResp {
   "item": Item
 }
 
-export interface groceryItemListResp {
-  "items": Item[]
-}
+export interface groceryItemListResp extends Array<Item> {}
 
-export interface fridgeItemListResp {
-  "items": Item[]
-}
+export interface fridgeItemListResp  extends Array<Item> {}
 
 export interface allowdUnitsResp {
   "allowedUnits": string[]

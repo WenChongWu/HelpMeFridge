@@ -8,7 +8,64 @@
   border-radius: 8px;
   background-color: #f9f9f9;
   margin-bottom: 8px;
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  color: #333;
   box-shadow: 2px 2px 8px 2px rgba(0, 0, 0, 0.1);
+}
+
+.ingredientDescription{
+  flex-grow: 1;
+}
+
+.item-name {
+  font-weight: 500;
+  color: #444;
+  margin-bottom: 4px;
+  display: block;
+}
+
+.action-buttons {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.delete-button {
+  background: none;
+  border: none;
+  padding: 4px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.delete-button:hover {
+  background-color: rgba(255, 78, 78, 0.1);
+}
+
+.delete-button:active {
+  background-color: rgba(255, 78, 78, 0.2);
+}
+
+.delete-icon {
+  width: 24px;
+  height: 24px;
+  color: #ff4e4e;
+  transition: all 0.2s ease;
+}
+
+.delete-button:hover .delete-icon {
+  color: #cc3c3c;
+}
+
+.delete-button:active .delete-icon {
+  color: #a02828;
 }
 
 .addToFridgeButton {
@@ -18,10 +75,76 @@
   padding: 6px 12px;
   border-radius: 6px;
   cursor: pointer;
-  font-size: 0.9em;
+  font-size: 12px;
+  font-weight: bold;
+  box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.1);
+  transition: all 0.2s ease;
 }
 
 .addToFridgeButton:hover {
-  background-color: #3c4bff;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  background-color: #3c4dcc;
+  transform: translateY(-1px);
+}
+
+.addToFridgeButton:active {
+  background-color: #2838a0;
+  transform: translateY(0);
+}
+
+.dialog {
+  background-color: #000000;
+  border: 2px solid #bcd4f7;
+  border-radius: 15px;
+  box-shadow: 2px 2px 8px 2px rgba(0, 0, 0, 0.1);
+  padding: 20px;
+}
+
+.dialog h2 {
+  margin-top: 0;
+  color: #2c3e50;
+  font-size: 1.2rem;
+}
+
+.dialog form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.dialog input {
+  padding: 10px;
+  border: 1px solid rgba(0, 0, 0, 0.3);
+  border-radius: 5px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.form-actions {
+  margin-top: 15px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.closeButton {
+  background-color: #f0f1ff;
+  color: #4e5dff;
+  border: 1px solid #bcd4f7;
+}
+
+.submitButton {
+  background-color: #5664f5;
+  color: white;
+}
+
+.form-actions button {
+  padding: 8px 16px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: all 0.3s;
+}
+
+.form-actions button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
 }

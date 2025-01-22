@@ -6,6 +6,7 @@ const { Item, ALLOWED_UNITS } = require('../models/item');
  * @access  Protected
  */
 const createItem = async (req, res, next) => {
+    console.log("createItem: ", req.body);
     try {
         const { name, amount, unit, expiresAt, location } = req.body;
 

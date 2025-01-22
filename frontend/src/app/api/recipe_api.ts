@@ -1,7 +1,6 @@
 // recipe_api.ts
 import { RecipeList } from './models/Recipe';
-
-const base_url = "http://localhost:3000/api"
+import { base_url } from './base_api';
 
 // ! In the model there is a typo in the response
 

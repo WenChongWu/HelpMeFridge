@@ -1,5 +1,6 @@
 // recipe/recipe-table/recipe-table.component.ts
-import { Component } from '@angular/core';
+import { Component, ViewChild } from '@angular/core';
+import { RecipeListComponent } from '../recipe-list/recipe-list.component';
 
 @Component({
   selector: 'app-recipe-table',
@@ -8,5 +9,9 @@ import { Component } from '@angular/core';
   styleUrls: ['./recipe-table.component.css']
 })
 export class RecipeTableComponent {
-  // Recipe table doesn't need dialog logic
+  @ViewChild(RecipeListComponent) recipeList!: RecipeListComponent;
+
+  onGenerateClick() {
+    this.recipeList.loadRecipes().then(r => console.log('Recipes loaded:', r));
+  }
 }

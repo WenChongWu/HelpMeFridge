@@ -1,7 +1,7 @@
 //user_api.ts
 import {getProfileResp, loginUserResp, registerUserResp} from './models/User';
+import { base_url } from './base_api';
 
-const base_url = "http://localhost:3000/api"
 
 export async function registerUser(username: string, email: string, password: string): Promise<registerUserResp> {
   const url = `${base_url}/register`;

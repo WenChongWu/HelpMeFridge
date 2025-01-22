@@ -1,9 +1,7 @@
 <!-- recipe/recipe-list/recipe-list.component.html -->
-<app-recipe-table>
-  <div>
-    <app-recipe-list-element
-      *ngFor="let recipe of recipes"
-      [recipe]="recipe">
-    </app-recipe-list-element>
-  </div>
-</app-recipe-table>
+<div class="recipe-content">
+  <app-recipe-list-element
+    *ngFor="let recipe of recipes"
+    [recipe]="recipe">
+  </app-recipe-list-element>
+</div>

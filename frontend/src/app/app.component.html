@@ -1,5 +1,10 @@
 <!-- app.component.html -->
-<ng-container *ngIf="isLogged;">
+<ng-template #startPage>
+  <app-header [isLoggedIn]="false"></app-header>
+  <app-start-page></app-start-page>
+</ng-template>
+
+<ng-container *ngIf="isLogged; else startPage">
   <app-header [isLoggedIn]="true"></app-header>
 
   <main class="main container-fluid">
@@ -32,16 +37,20 @@
 
     <!-- Desktop View -->
     <div class="row d-none d-lg-flex">
+      <!-- Grocery List -->
       <div class="col-12 col-md-6 col-lg-4">
-        <app-grocery-table>
-          <app-grocery-list></app-grocery-list>
+        <app-grocery-table
+          (itemRemoved)="handleFridgeUpdate()">
         </app-grocery-table>
       </div>
+
+      <!-- Fridge Overview -->
       <div class="col-12 col-md-6 col-lg-4">
         <app-fridge-table>
-          <app-fridge-list></app-fridge-list>
         </app-fridge-table>
       </div>
+
+      <!-- Recipe Suggestions -->
       <div class="col-12 col-md-6 col-lg-4">
         <app-recipe-table>
           <app-recipe-list></app-recipe-list>

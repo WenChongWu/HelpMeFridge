@@ -1,17 +1,18 @@
-import fetch, { RequestInit } from 'node-fetch';
-
-import { createItemResp, groceryItemListResp, allowdUnitsResp, deletItemResp, putItemResp} from '../models/Item';
+import { createItemResp, groceryItemListResp, allowdUnitsResp, deletItemResp, putItemResp} from './models/Item';
+import {getAuthToken} from './user_api';
 
 const base_url = "http://localhost:3000/api"
 
-export async function createItem(token: string, amount: number, unit: string, expiresAt: string, location: string): Promise<createItemResp> {
+export async function createItem(name: string, amount: number, unit: string, expiresAt: string, location: string): Promise<createItemResp> {
+  const token = getAuthToken();
   const url = `${base_url}/item`;
   const options: RequestInit = {
     method: 'POST',
     headers: {
-      'Content-Type': 'application/json'
+      'Content-Type': 'application/json',
+      'Authorization': `Bearer ${token}`
     },
-    body: JSON.stringify({ amount, unit, expiresAt, location })
+    body: JSON.stringify({ name, amount, unit, expiresAt, location })
   }
 
   try {
@@ -26,12 +27,14 @@ export async function createItem(token: string, amount: number, unit: string, ex
   }
 }
 
-export async function getGroceryItemList(token: string): Promise<groceryItemListResp> {
-  const url = `${base_url}/item/grocery`;
+export async function getGroceryItemList(): Promise<groceryItemListResp> {
+  const token = getAuthToken();
+  const url = `${base_url}/item/groceryList`;
   const options: RequestInit = {
     method: 'GET',
     headers: {
-      'Content-Type': 'application/json'
+      'Content-Type': 'application/json',
+      'Authorization': `Bearer ${token}`
     }
   }
 
@@ -47,12 +50,14 @@ export async function getGroceryItemList(token: string): Promise<groceryItemList
   }
 }
 
-export async function getFridgeItemList(token: string): Promise<groceryItemListResp> {
+export async function getFridgeItemList(): Promise<groceryItemListResp> {
+  const token = getAuthToken();
   const url = `${base_url}/item/fridge`;
   const options: RequestInit = {
     method: 'GET',
     headers: {
-      'Content-Type': 'application/json'
+      'Content-Type': 'application/json',
+      'Authorization': `Bearer ${token}`
     }
   }
 
@@ -68,12 +73,14 @@ export async function getFridgeItemList(token: string): Promise<groceryItemListR
   }
 }
 
-export async function getAllowedUnits(token: string): Promise<allowdUnitsResp> {
+export async function getAllowedUnits(): Promise<allowdUnitsResp> {
+  const token = getAuthToken();
   const url = `${base_url}/item/allowedUnits`;
   const options: RequestInit = {
     method: 'GET',
     headers: {
-      'Content-Type': 'application/json'
+      'Content-Type': 'application/json',
+      'Authorization': `Bearer ${token}`
     }
   }
 
@@ -89,12 +96,14 @@ export async function getAllowedUnits(token: string): Promise<allowdUnitsResp> {
   }
 }
 
-export async function deleteItem(token: string, id: string): Promise<deletItemResp> {
+export async function deleteItem(id: string): Promise<deletItemResp> {
+  const token = getAuthToken();
   const url = `${base_url}/item/${id}`;
   const options: RequestInit = {
     method: 'DELETE',
     headers: {
-      'Content-Type': 'application/json'
+      'Content-Type': 'application/json',
+      'Authorization': `Bearer ${token}`
     }
   }
 
@@ -110,12 +119,14 @@ export async function deleteItem(token: string, id: string): Promise<deletItemRe
   }
 }
 
-export async function putItem(token: string, id: string, amount: number, unit: string, expiresAt: string, location: string): Promise<putItemResp> {
+export async function putItem(id: string, amount: number, unit: string, expiresAt: string, location: string): Promise<putItemResp> {
+  const token = getAuthToken();
   const url = `${base_url}/item/${id}`;
   const options: RequestInit = {
     method: 'PUT',
     headers: {
-      'Content-Type': 'application/json'
+      'Content-Type': 'application/json',
+      'Authorization': `Bearer ${token}`
     },
     body: JSON.stringify({ amount, unit, expiresAt, location })
   }

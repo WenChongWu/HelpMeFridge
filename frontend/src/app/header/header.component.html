@@ -2,9 +2,13 @@
   <span class="title" routerLink="/">HelpMeFridge</span>
   <span class="spacer"></span>
   <div class="profile-button">
-    <!-- <app-profile-dialog>
-    </app-profile-dialog> -->
-    <app-profile-menu></app-profile-menu>
+    <!-- If isLoggedIn is true => show the menu, else => show the dialog -->
+    <ng-container *ngIf="isLoggedIn; else dialogLink">
+      <app-profile-menu></app-profile-menu>
+    </ng-container>
 
+    <ng-template #dialogLink>
+      <app-profile-dialog></app-profile-dialog>
+    </ng-template>
   </div>
 </div>

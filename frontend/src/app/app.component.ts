@@ -26,8 +26,8 @@ import { NgIf } from '@angular/common';
 })
 export class AppComponent {
   title = 'HelpMeFridge';
-  token = getAuthToken() || 'hello';
-  isLogged = this.token !== '';
+  token = getAuthToken() || '';
+  isLogged = !!this.token;
 
   selectedTab: string = 'grocery'; // Standardmäßig "Grocery List" anzeigen
 

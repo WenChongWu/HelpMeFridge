@@ -34,5 +34,6 @@ export class ProfileMenuComponent {
 
   logout(): void {
     deleteAuthToken();
+    window.location.reload();
   }
 }

@@ -1,12 +1,6 @@
-import {getProfileResp, loginUserResp, registerUserResp} from '../models/User';
-
+import {getProfileResp, loginUserResp, registerUserResp} from './models/User';
 
 const base_url = "http://localhost:3000/api"
-
-// * This is not a good practice, but for the sake of simplicity, we will use it
-// * For cookie, we need to restructure the code to use the cookie library
-// * For now, we will use this global variable
-let authToken: string = '';
 
 export async function registerUser(username: string, email: string, password: string): Promise<registerUserResp> {
   const url = `${base_url}/register`;
@@ -22,8 +16,8 @@ export async function registerUser(username: string, email: string, password: st
       throw new Error('Failed to register user');
     }
     const responseJSON = await response.json() as registerUserResp;
-    authToken = responseJSON.token;
-    return await response.json() as Promise<registerUserResp>;
+    setAuthToken(responseJSON.token);
+    return responseJSON;
   } catch (error) {
     console.error(`Error on registerUser: ${error}`);
     throw error;
@@ -44,8 +38,8 @@ export async function loginUser(email: string, password: string): Promise<loginU
       throw new Error('Failed to login user');
     }
     const responseJSON = await response.json() as registerUserResp;
-    authToken = responseJSON.token;
-    return await response.json() as Promise<registerUserResp>;
+    setAuthToken(responseJSON.token);
+    return responseJSON;
   } catch (error) {
     console.error(`Error on loginUser: ${error}`);
     throw error;
@@ -75,12 +69,22 @@ export async function getUserInfo(token: string): Promise<getProfileResp> {
   }
 }
 
-export function getAuthToken(): string{
-  return authToken || '';
+export function getAuthToken(): string {
+  const authToken = localStorage.getItem('authToken');
+  if (!authToken) {
+    console.log('Authentication token is missing. Please log in.');
+    return "";
+  } else {
+    return authToken;
+  }
+}
+
+export function setAuthToken(token: string): void {
+  localStorage.setItem('authToken', token);
 }
 
 export function deleteAuthToken(): void {
-  authToken = '';
+  localStorage.removeItem('authToken');
 }
 
 

@@ -4,6 +4,8 @@ import {ListItemWithButtonComponent} from '../list-item-with-button/list-item-wi
 import { SharedServiceGroceryComponent } from '../shared-service-grocery/shared-service-grocery.component';
 import { Subscription } from 'rxjs';
 import { SharedServiceAddItemToFridgeComponent } from '../../fridge/shared-service-add-item-to-fridge/shared-service-add-item-to-fridge.component';
+import {getGroceryItemList} from '../../../api/item_api';
+import {groceryItemListResp} from '../../../api/models/Item';
 
 @Component({
   selector: 'app-grocery-list',
@@ -17,19 +19,22 @@ import { SharedServiceAddItemToFridgeComponent } from '../../fridge/shared-servi
 
 
 export class GroceryListComponent implements OnInit  {
-  sharedArray: any[] = []; 
+  sharedArray: any[] = [];
   groceries: { ingredientName: string; amount: number; unit: string }[] = [];
   private sharedArraySubscription!: Subscription;
 
   constructor(private sharedService: SharedServiceGroceryComponent){}//, private sharedServiceAddToFridge:  SharedServiceAddItemToFridgeComponent) {}
-  ngOnInit(): void {
-    this.groceries = [
-      { ingredientName: 'Apples', amount: 3, unit: 'pieces' },
-      { ingredientName: 'Bananas', amount: 5, unit: 'pieces' },
-      { ingredientName: 'Tomatoes', amount: 6, unit: 'pieces' },
-      { ingredientName: 'Carrots', amount: 10, unit: 'pieces' },
-      { ingredientName: 'Potatoes', amount: 2, unit: 'kg' },
-    ]
+  async ngOnInit(): Promise<void> {
+    const response: groceryItemListResp = await getGroceryItemList();
+    console.log(response)
+    if (response && response.items) {
+      this.groceries = response.items.map(item => ({
+        ingredientName: item.id,
+        amount: item.amount,
+        unit: item.unit
+      }));
+    }
+
     this.sharedArraySubscription = this.sharedService.getSharedArrayObservable().subscribe(sharedData => {
       if (sharedData.length > 0) {
         this.processSharedData(sharedData);
@@ -37,7 +42,7 @@ export class GroceryListComponent implements OnInit  {
     });
   }
 
-  
+
   removeGroceryItem(index: number): void {
     this.groceries.splice(index, 1); // Remove the item at the given index
   }

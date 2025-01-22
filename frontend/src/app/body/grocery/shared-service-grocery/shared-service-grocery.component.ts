@@ -2,6 +2,7 @@ import { Component } from '@angular/core';
 import { Injectable } from '@angular/core';
 import { Subject } from 'rxjs';
 import {HttpClient} from '@angular/common/http';
+import {createItem} from '../../../api/item_api';
 
 @Injectable({
   providedIn: 'root'
@@ -19,7 +20,8 @@ export class SharedServiceGroceryComponent {
   sharedArray: any[] = [];
   private sharedArraySubject = new Subject<any[]>();
 
-  addVariables(groceryItem: { ingredientName: string; amount: number; unit: string }) {
+  async addVariables(groceryItem: { ingredientName: string; amount: number; unit: string }) {
+    await createItem(groceryItem.ingredientName, groceryItem.amount, groceryItem.unit, "grocery");
     this.sharedArray.push(groceryItem);
     this.sharedArraySubject.next([...this.sharedArray]);
   }

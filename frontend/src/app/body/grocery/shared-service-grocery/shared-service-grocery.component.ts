@@ -21,7 +21,7 @@ export class SharedServiceGroceryComponent {
   private sharedArraySubject = new Subject<any[]>();
 
   async addVariables(groceryItem: { ingredientName: string; amount: number; unit: string }) {
-    await createItem(groceryItem.ingredientName, groceryItem.amount, groceryItem.unit, "grocery");
+    await createItem(groceryItem.ingredientName, groceryItem.amount, groceryItem.unit, "", "grocery");
     this.sharedArray.push(groceryItem);
     this.sharedArraySubject.next([...this.sharedArray]);
   }

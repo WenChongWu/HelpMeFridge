@@ -32,27 +32,21 @@
   display: block;
   padding: 10px;
   text-decoration: none;
-  color: #333;
+  color: black;
   font-weight: bold;
   transition: background-color 0.3s, color 0.3s;
 }
 
-.menu li a.active {
-  background-color: #007bff;
-  color: white;
-  border-radius: 5px;
-}
-
 .menu li a:hover {
-  background-color: #e9ecef;
-  color: #007bff;
+  background-color: #f0f1ff;;
+  color: black;
+  border-radius: 15px;
+  box-shadow: 2px 2px 8px 2px rgba(0, 0, 0, 0.1);
 }
 
 /* Tab-Content */
 .tab-content {
   padding: 10px;
-  border: 1px solid #ddd;
   border-radius: 5px;
-  background-color: #fff;
   margin-top: 10px;
 }

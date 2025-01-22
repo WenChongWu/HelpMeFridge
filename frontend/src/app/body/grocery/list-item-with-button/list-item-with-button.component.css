@@ -1,7 +1,22 @@
 .addToFridgeButton{
-    background-color: #5264f7;
-    color:#ffffff;
+  color: white;
+  background-color: #4e5dff;
+  padding: 5px 15px;
+  border: none;
+  cursor: pointer;
+  font-weight: bold;
+  border-radius: 5px;
+}
 
+.addToFridgeButton:hover{
+  background-color: rgb(60, 75, 240);
+  box-shadow: 2px 2px 8px 2px rgba(0, 0, 0, 0.1);
+  transition: all 0.5s;
+}
+
+.addToFridgeButton:active{
+  background-color: (40, 60, 220);
+  opacity: 0.8;
 }
 
 .ingredientDescription {
@@ -22,7 +37,7 @@
     font-family: Arial, sans-serif;
     font-size: 14px;
     color: #333;
-    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+    box-shadow: 2px 2px 8px 2px rgba(0, 0, 0, 0.1);
 }
 
 
@@ -81,4 +96,32 @@ form {
 #dialogAddToFridge {
     border-radius: 15px;
     border-color: white;
+}
+
+dialog{
+  background-color: #f0f1ff;
+  border: 2px solid #bcd4f7;
+  border-radius: 15px;
+  box-shadow: 2px 2px 8px 2px rgba(0, 0, 0, 0.1);
+}
+
+button{
+  background-color: #5664f5;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: bolder;
+}
+
+button:hover{
+  background-color: rgb(60, 75, 240);
+  box-shadow: 2px 2px 8px 2px rgba(0, 0, 0, 0.1);
+  transition: all 0.5s;
+}
+
+button:active{
+  opacity: 0.8;
+  background-color: (40, 60, 220);
 }

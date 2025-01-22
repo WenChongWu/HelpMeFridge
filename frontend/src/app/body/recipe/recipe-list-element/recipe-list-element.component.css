@@ -4,10 +4,10 @@
   margin: 8px 0;
   border-radius: 8px;
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  background-color: white;
 }
 
-.recipe-card h2 {
-  font-size: 1.5rem;
+.recipe-card h4 {
   margin-bottom: 2px;
 }
 

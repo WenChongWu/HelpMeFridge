@@ -4,7 +4,7 @@ body {
   background-color: white;
 }
 header {
-  background-color: rgba(230, 230, 245, 0.333);
+  /* background-color: rgba(230, 230, 245, 0.333); */
   text-align: center;
   /* padding: 20px 10%;
   border-radius: 5px;
@@ -85,6 +85,29 @@ img {
   height: 100vh;
   position: relative; /* Für das Pseudo-Element notwendig */
   color: white;
+}
+
+.bg-image {
+  background-size: cover;
+  background-position: center;
+  height: 60vh; /* Default height */
+}
+
+/* Media queries for smaller screens */
+@media (max-width: 768px) {
+  .bg-image {
+    height: 40vh; /* Reduce height */
+    background-size: cover; /* Keep the image covered */
+    background-position: center center; /* Adjust focus on the center */
+  }
+}
+
+@media (max-width: 576px) {
+  .bg-image {
+    height: 30vh; /* Further reduce height for very small screens */
+    background-size: cover;
+    background-position: center top; /* Focus more on the top part of the image */
+  }
 }
 
 .bg-image::before {

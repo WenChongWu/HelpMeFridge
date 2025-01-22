@@ -1,10 +1,25 @@
-button {
+dialog button {
+  color: white;
+  background-color: #4e5dff;
   padding: 8px 15px;
-  border-radius: 5px;
-  margin: 5px;
-  border: 1px solid rgba(0, 0, 0, 0.3);
+  border: none;
   cursor: pointer;
+  font-weight: bold;
+  border-radius: 5px;
+  margin-left: 5px;
 }
+
+dialog button:hover{
+  background-color: rgb(60, 75, 240);
+  box-shadow: 2px 2px 8px 2px rgba(0, 0, 0, 0.1);
+  transition: all 0.5s;
+}
+
+dialog button:active{
+  background-color: (40, 60, 220);
+  opacity: 0.8;
+}
+
 
 .form-actions {
   display: flex;
@@ -21,10 +36,13 @@ button {
   height: 50px;
   width: 50px;
   padding: 5px;
+  padding-top: 5px;
+  padding-bottom: 0px;
   border-radius: 5px;
   border-color: rgba(0, 0, 0, 0.3);
   background-color: white;
   cursor: pointer;
+  align-items: center;
 }
 
 /* #login-dialog {
@@ -33,6 +51,20 @@ button {
   border-radius: 5px;
   background-color: rgb(250, 249, 253);
 } */
+
+#login-dialog{
+  border-radius: 15px;
+  border: 2px solid #bcd4f7;
+  background-color: #f0f1ff;
+  box-shadow: 2px 2px 8px 2px rgba(0, 0, 0, 0.1);
+}
+
+#register-dialog{
+  border-radius: 15px;
+  border: 2px solid #bcd4f7;
+  background-color: #f0f1ff;
+  box-shadow: 2px 2px 8px 2px rgba(0, 0, 0, 0.1);
+}
 
 /* #register-dialog {
   padding: 20px;
@@ -56,5 +88,17 @@ button {
 #closeDialog {
   margin-right: auto;
   margin-left: 0px;
+}
+
+input{
+  padding: 10px;
+  border-radius: 5px;
+  border: 1px solid rgba(0, 0, 0, 0.3);
+  margin-top: none;
+  /* width: 100%; */
+}
+
+label{
+  margin-bottom: none;
 }
 

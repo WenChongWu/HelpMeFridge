@@ -1,28 +1,15 @@
-body {
-  font-family: Arial, sans-serif;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  justify-content: flex-end;
-  align-items: flex-start;
-  height: 100vh;
-  background-color: #f4f4f4;
-}
 
-.container {
-  position: relative;
-  margin: 10px;
-}
-
-.profile-icon {
+button{
+  height: 50px;
+  width: 50px;
+  padding: 5px;
+  padding-top: 5px;
+  padding-bottom: 0px;
+  border-radius: 5px;
+  border-color: rgba(0, 0, 0, 0.3);
+  background-color: white;
   cursor: pointer;
-  width: 40px;
-  height: 40px;
-}
-
-.icon {
-  width: 100%;
-  border-radius: 50%;
+  align-items: center;
 }
 
 .popup-menu {
@@ -37,8 +24,8 @@ body {
 }
 
 .popup-header {
-  background-color: #1e88e5;
-  color: white;
+  background-color: #f0f1ff;
+  color: black;
   padding: 20px;
   border-top-left-radius: 10px;
   border-top-right-radius: 10px;
@@ -49,11 +36,14 @@ body {
   align-items: center;
 }
 
-.profile-picture img {
-  width: 60px;
-  height: 60px;
-  border-radius: 50%;
-  margin-right: 15px;
+.profile-picture{
+  width: 40px;
+  height: 25px;
+  margin: 10px;
+  align-items: center;
+  padding: 5px;
+  border-radius: 5px;
+
 }
 
 .user-details h3 {
@@ -92,4 +82,5 @@ body {
 
 .menu-item:hover {
   background-color: #f4f4f4;
+  transition: 0.5;
 }

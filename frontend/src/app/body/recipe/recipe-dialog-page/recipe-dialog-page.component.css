@@ -14,7 +14,7 @@
     width: 300px;
     max-width: 90%;
   }
-  
+
 
 
 
@@ -23,17 +23,24 @@
 }
 
 button {
-  background-color: #5664f5;
   color: white;
+  background-color: #4e5dff;
+  padding: 8px 15px;
   border: none;
-  padding: 8px 16px;
-  border-radius: 5px;
   cursor: pointer;
-  font-weight: bolder;
+  font-weight: bold;
+  border-radius: 5px;
 }
 
 button:hover {
-  background-color: #0056b3;
+  background-color: rgb(60, 75, 240);
+  box-shadow: 2px 2px 8px 2px rgba(0, 0, 0, 0.1);
+  transition: all 0.5s;
+}
+
+button:active {
+  background-color: (40, 60, 220);
+  opacity: 0.8;
 }
 
 #openDialog {
@@ -44,6 +51,13 @@ button:hover {
   border-color: rgba(0, 0, 0, 0.3);
   background-color: rgb(23, 16, 206);
   cursor: pointer;
+}
+
+dialog{
+  background-color: #f0f1ff;
+  border: 2px solid #bcd4f7;
+  border-radius: 15px;
+  box-shadow: 2px 2px 8px 2px rgba(0, 0, 0, 0.1);
 }
 
 

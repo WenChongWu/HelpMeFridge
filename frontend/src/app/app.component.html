@@ -3,7 +3,7 @@
   <app-header></app-header>
 
   <!-- Navbar für kleine Bildschirme -->
-  <nav class="d-lg-none navbar">
+  <nav class="d-lg-none navbar"  *ngIf="token !== ''">
     <ul class="menu">
       <li>
         <a href="javascript:void(0);"

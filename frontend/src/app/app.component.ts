@@ -18,14 +18,21 @@ import { NgIf } from '@angular/common';
     GroceryListComponent,
     FridgeListComponent,
     RecipeListComponent,
-    StartPageComponent
+    StartPageComponent,
+    NgIf
     ],
   templateUrl: './app.component.html',
   styleUrl: './app.component.css'
 })
 export class AppComponent {
   title = 'HelpMeFridge';
-  token = getAuthToken() || '';
+  token = getAuthToken() || 'hello';
   isLogged = this.token !== '';
-  
+
+  selectedTab: string = 'grocery'; // Standardmäßig "Grocery List" anzeigen
+
+  // Wechselt die Ansicht basierend auf der Tab-Auswahl
+  selectTab(tab: string): void {
+    this.selectedTab = tab;
+  }
 }

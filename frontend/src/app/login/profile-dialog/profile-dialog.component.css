@@ -27,18 +27,19 @@ button {
   cursor: pointer;
 }
 
-#login-dialog {
+/* #login-dialog {
   padding: 20px;
   width: 35%;
   border-radius: 5px;
   background-color: rgb(250, 249, 253);
-}
-#register-dialog {
+} */
+
+/* #register-dialog {
   padding: 20px;
   width: 35%;
   border-radius: 5px;
   background-color: rgb(250, 249, 253);
-}
+} */
 
 #login-dialog form {
   display: flex;

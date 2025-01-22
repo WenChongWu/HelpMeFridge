@@ -9,29 +9,50 @@
   box-sizing: border-box;
 }
 
-/* Header */
-app-header {
-  width: 100%;
-  position: sticky;
-  top: 0;
-  z-index: 1000;
+/* Navbar */
+.navbar {
+  background-color: #f8f9fa;
+  padding: 10px;
 }
 
-/* Body */
-.body {
+.menu {
+  list-style: none;
+  padding: 0;
+  margin: 0;
   display: flex;
-  flex-wrap: nowrap;
-  justify-content: space-between;
-  align-items: flex-start;
-  padding: 20px;
-  box-sizing: border-box;
-  width: 100%;
-  gap: 20px;
+  justify-content: space-around;
 }
 
-/* Table-Background-Komponenten */
-app-table-background {
+.menu li {
   flex: 1;
-  max-width: calc(33.33% - 20px);
-  box-sizing: border-box;
+  text-align: center;
+}
+
+.menu li a {
+  display: block;
+  padding: 10px;
+  text-decoration: none;
+  color: #333;
+  font-weight: bold;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+.menu li a.active {
+  background-color: #007bff;
+  color: white;
+  border-radius: 5px;
+}
+
+.menu li a:hover {
+  background-color: #e9ecef;
+  color: #007bff;
+}
+
+/* Tab-Content */
+.tab-content {
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  background-color: #fff;
+  margin-top: 10px;
 }

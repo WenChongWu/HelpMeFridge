@@ -1,128 +1,27 @@
-/* list-item-with-button.component.css */
-.addToFridgeButton{
-  color: white;
-  background-color: #4e5dff;
-  padding: 5px 15px;
-  border: none;
-  cursor: pointer;
-  font-weight: bold;
-  border-radius: 5px;
-}
-
-.addToFridgeButton:hover{
-  background-color: rgb(60, 75, 240);
-  box-shadow: 2px 2px 8px 2px rgba(0, 0, 0, 0.1);
-  transition: all 0.5s;
-}
-
-.addToFridgeButton:active{
-  background-color: (40, 60, 220);
-  opacity: 0.8;
-}
-
-.ingredientDescription {
-    flex-grow: 1;
-    font-weight: 500;
-    color: #444;
-}
-
+/* grocery/list-item-with-button/list-item-with-button.component.css */
 .listItemWithButtonContainer {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 8px 12px;
-    border: 1px solid #f1f1f1;
-    border-radius: 8px;
-    background-color: #f9f9f9;
-    margin-bottom: 8px;
-    font-family: Arial, sans-serif;
-    font-size: 14px;
-    color: #333;
-    box-shadow: 2px 2px 8px 2px rgba(0, 0, 0, 0.1);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 12px;
+  border: 1px solid #f1f1f1;
+  border-radius: 8px;
+  background-color: #f9f9f9;
+  margin-bottom: 8px;
+  box-shadow: 2px 2px 8px 2px rgba(0, 0, 0, 0.1);
 }
-
 
 .addToFridgeButton {
-    background-color: #4e5dff;
-    color: white;
-    border: none;
-    padding: 4px 10px;
-    border-radius: 6px;
-    cursor: pointer;
-    font-size: 12px;
-    font-weight: bold;
-    box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.1);
+  background-color: #4e5dff;
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.9em;
 }
 
 .addToFridgeButton:hover {
-    background-color: #3c4dcc;
-    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.2);
-}
-
-
-form {
-    display: flex;
-    flex-direction: column; /* Stack elements vertically */
-  }
-
-  form label {
-    font-weight: bold;
-    margin-bottom: 0.5rem; /* Space between label and input */
-  }
-
-  form input {
-    padding: 0.5rem;
-    border: 1px solid #ccc;
-    border-radius: 4px;
-    width: 100%; /* Ensure the inputs take the full width */
-    box-sizing: border-box; /* Include padding in width calculation */
-  }
-
-  .form-actions{
-    margin-top:10px;
-    display: flex;
-    justify-content: space-between;
-  }
-
-  .form-actions button{
-    background-color: #5664f5;
-    color: white;
-    border: none;
-    padding: 8px 16px;
-    border-radius: 5px;
-    cursor: pointer;
-    font-weight: bolder;
-  }
-
-#dialogAddToFridge {
-    border-radius: 15px;
-    border-color: white;
-}
-
-dialog{
-  background-color: #f0f1ff;
-  border: 2px solid #bcd4f7;
-  border-radius: 15px;
-  box-shadow: 2px 2px 8px 2px rgba(0, 0, 0, 0.1);
-}
-
-button{
-  background-color: #5664f5;
-  color: white;
-  border: none;
-  padding: 8px 16px;
-  border-radius: 5px;
-  cursor: pointer;
-  font-weight: bolder;
-}
-
-button:hover{
-  background-color: rgb(60, 75, 240);
-  box-shadow: 2px 2px 8px 2px rgba(0, 0, 0, 0.1);
-  transition: all 0.5s;
-}
-
-button:active{
-  opacity: 0.8;
-  background-color: (40, 60, 220);
+  background-color: #3c4bff;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
 }

@@ -1,24 +1,21 @@
-// grocery-list.component.ts
+// grocery/grocery-list/grocery-list.component.ts
 import { Component, OnInit } from '@angular/core';
-import {NgForOf} from '@angular/common';
-import {ListItemWithButtonComponent} from '../list-item-with-button/list-item-with-button.component';
 import { SharedServiceGroceryComponent } from '../shared-service-grocery/shared-service-grocery.component';
-import { Subscription } from 'rxjs';
-import {getGroceryItemList} from '../../../api/item_api';
+import { NgFor } from '@angular/common';
+import { ListItemWithButtonComponent } from '../list-item-with-button/list-item-with-button.component';
+import { GroceryTableComponent } from '../grocery-table/grocery-table.component';
+import {Subscription} from 'rxjs';
 import {groceryItemListResp} from '../../../api/models/Item';
+import {getGroceryItemList} from '../../../api/item_api';
 
 @Component({
   selector: 'app-grocery-list',
-  imports: [
-    NgForOf,
-    ListItemWithButtonComponent
-  ],
+  standalone: true,
+  imports: [NgFor, ListItemWithButtonComponent, GroceryTableComponent],
   templateUrl: './grocery-list.component.html',
-  styleUrl: './grocery-list.component.css'
+  styleUrls: ['./grocery-list.component.css']
 })
-
-
-export class GroceryListComponent implements OnInit  {
+export class GroceryListComponent implements OnInit {
   sharedArray: any[] = [];
   groceries: { ingredientName: string; amount: number; unit: string }[] = [];
   private sharedArraySubscription!: Subscription;

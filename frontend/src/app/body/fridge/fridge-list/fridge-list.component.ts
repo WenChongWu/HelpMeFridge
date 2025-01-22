@@ -1,18 +1,20 @@
-// fridge-list.component.ts
-import {Component, OnInit} from '@angular/core';
-import {NgForOf} from '@angular/common';
+// fridge/fridge-list/fridge-list.component.ts
+import { Component, OnInit } from '@angular/core';
 import { ListItemWithTextComponent } from '../list-item-with-text/list-item-with-text.component';
 import { SharedServiceFridgeComponent } from '../shared-service-fridge/shared-service-fridge.component';
-import { Subscription } from 'rxjs';
 import { SharedServiceAddItemToFridgeComponent } from '../shared-service-add-item-to-fridge/shared-service-add-item-to-fridge.component';
+import { NgFor } from '@angular/common';
+import { FridgeTableComponent } from '../fridge-table/fridge-table.component';
+import {Subscription} from 'rxjs';
 
 @Component({
   selector: 'app-fridge-list',
-  imports: [NgForOf, ListItemWithTextComponent],
+  standalone: true,
+  imports: [NgFor, ListItemWithTextComponent, FridgeTableComponent],
   templateUrl: './fridge-list.component.html',
-  styleUrl: './fridge-list.component.css'
+  styleUrls: ['./fridge-list.component.css']
 })
-export class FridgeListComponent implements OnInit  {
+export class FridgeListComponent implements OnInit {
   items: { ingredientName: string, ingredientAmount: number, ingredientUnit: string, expiryDate: string }[] = [];
 
   sharedArray: any[] = [];

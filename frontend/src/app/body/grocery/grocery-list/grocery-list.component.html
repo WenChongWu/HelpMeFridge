@@ -1,9 +1,10 @@
-<!-- grocery-list.component.html -->
-<div>
-  <app-list-item-with-button
-    *ngFor="let grocery of groceries; let i = index"
-    [grocery]="grocery"
-    (removeGroceryItemEvent)="removeGroceryItem(i)">
-  </app-list-item-with-button>
-</div>
-
+<!-- grocery/grocery-list/grocery-list.component.html -->
+<app-grocery-table>
+  <div>
+    <app-list-item-with-button
+      *ngFor="let grocery of groceries; let i = index"
+      [grocery]="grocery"
+      (removeGroceryItemEvent)="removeGroceryItem(i)">
+    </app-list-item-with-button>
+  </div>
+</app-grocery-table>

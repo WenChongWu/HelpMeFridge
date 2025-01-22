@@ -1,0 +1,55 @@
+/* grocery/grocery-table/grocery-table.component.css */
+.table-background-container {
+  background-color: #f0f1ff;
+  border: 2px solid #bcd4f7;
+  border-radius: 15px;
+  padding: 20px;
+  box-shadow: 2px 2px 8px 2px rgba(0, 0, 0, 0.1);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.header-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.addButton {
+  margin: 0 0 10px;
+  color: #ffffff;
+  background-color: #4e5dff;
+  padding: 5px 15px;
+  border: none;
+  cursor: pointer;
+  font-weight: bold;
+  border-radius: 5px;
+  margin-right: 12px;
+}
+
+.addButton:hover {
+  background-color: #3c4bff;
+  box-shadow: 2px 2px 8px 2px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s;
+}
+
+.form-actions {
+  margin-top: 10px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.form-actions button {
+  color: white;
+  background-color: #4e5dff;
+  padding: 8px 15px;
+  border: none;
+  cursor: pointer;
+  font-weight: bold;
+  border-radius: 5px;
+}
+
+.form-actions button:hover {
+  background-color: #3c4bff;
+}

@@ -1,9 +1,8 @@
-<!-- recipe-dialog-page.component.html -->
-<button #openButton class="openDialog2" (click)="cookRecipe()">Cook Recipe</button>
+<!-- recipe/recipe-dialog-page/recipe-dialog-page.component.html -->
+<button class="openDialog2" (click)="cookRecipe()">Cook Recipe</button>
 
-<dialog #dialog class="recipeDialog">
+<dialog class="recipeDialog" [open]="showDialog">
   <h1 class="dialogTitle">{{recipe2.name}}</h1>
-
   <span class="IngredientsHeader">Ingredients:</span>
   <ol>
     <li *ngFor="let ingredient of recipe2.ingredients">
@@ -11,9 +10,7 @@
     </li>
   </ol>
 
-  <p class="recipeDescription">...</p>
-
   <div class="form-actions">
-    <button #closeButton class="closeDialog2">Close</button>
+    <button class="closeDialog2" (click)="closeDialog()">Close</button>
   </div>
 </dialog>

@@ -1,10 +1,9 @@
 <!-- app.component.html -->
-<ng-container *ngIf="isLogged; else loggedOut">
-  <!-- If logged in: show header with ProfileMenu and the main body -->
+<ng-container *ngIf="isLogged;">
   <app-header [isLoggedIn]="true"></app-header>
 
   <main class="main container-fluid">
-    <!-- Navbar für kleine Bildschirme -->
+    <!-- Mobile Nav -->
     <nav class="d-lg-none navbar" *ngIf="isLogged">
       <ul class="menu">
         <li>
@@ -31,67 +30,44 @@
       </ul>
     </nav>
 
-
-    <!-- Tabellen für große Bildschirme -->
+    <!-- Desktop View -->
     <div class="row d-none d-lg-flex">
-      <!-- Spalte 1: Grocery List -->
       <div class="col-12 col-md-6 col-lg-4">
-        <app-table-background
-          [title]="'Grocery List'"
-          [dialogType]="'grocery'">
+        <app-grocery-table>
           <app-grocery-list></app-grocery-list>
-        </app-table-background>
+        </app-grocery-table>
       </div>
-      <!-- Spalte 2: Fridge Overview -->
       <div class="col-12 col-md-6 col-lg-4">
-        <app-table-background
-          [title]="'Fridge Overview'"
-          [dialogType]="'fridge'">
+        <app-fridge-table>
           <app-fridge-list></app-fridge-list>
-        </app-table-background>
+        </app-fridge-table>
       </div>
-      <!-- Spalte 3: Recipe Suggestions -->
       <div class="col-12 col-md-6 col-lg-4">
-        <app-table-background
-          [title]="'Recipe Suggestions'"
-          [dialogType]="'recipe'">
+        <app-recipe-table>
           <app-recipe-list></app-recipe-list>
-        </app-table-background>
+        </app-recipe-table>
       </div>
     </div>
 
-    <!-- Aktive Tabelle für kleine Bildschirme -->
+    <!-- Mobile View -->
     <div class="row d-lg-none">
       <div class="col-12">
         <section *ngIf="selectedTab === 'grocery'" class="tab-content">
-          <app-table-background
-            [title]="'Grocery List'"
-            [dialogType]="'grocery'">
+          <app-grocery-table>
             <app-grocery-list></app-grocery-list>
-          </app-table-background>
+          </app-grocery-table>
         </section>
         <section *ngIf="selectedTab === 'fridge'" class="tab-content">
-          <app-table-background
-            [title]="'Fridge Overview'"
-            [dialogType]="'fridge'">
+          <app-fridge-table>
             <app-fridge-list></app-fridge-list>
-          </app-table-background>
+          </app-fridge-table>
         </section>
         <section *ngIf="selectedTab === 'recipe'" class="tab-content">
-          <app-table-background
-            [title]="'Recipe Suggestions'"
-            [dialogType]="'recipe'">
+          <app-recipe-table>
             <app-recipe-list></app-recipe-list>
-          </app-table-background>
+          </app-recipe-table>
         </section>
       </div>
     </div>
   </main>
 </ng-container>
-
-<!-- NICHT eingeloggt -->
-<ng-template #loggedOut>
-  <app-header [isLoggedIn]="false"></app-header>
-  <app-start-page></app-start-page>
-</ng-template>
-

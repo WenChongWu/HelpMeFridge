@@ -1,7 +1,9 @@
-<!-- fridge-list.component.html -->
-<div>
-  <app-list-item-with-text
-    *ngFor="let item of items"
-    [item]="item">
-  </app-list-item-with-text>
-</div>
+<!-- fridge/fridge-list/fridge-list.component.html -->
+<app-fridge-table>
+  <div>
+    <app-list-item-with-text
+      *ngFor="let item of items"
+      [item]="item">
+    </app-list-item-with-text>
+  </div>
+</app-fridge-table>

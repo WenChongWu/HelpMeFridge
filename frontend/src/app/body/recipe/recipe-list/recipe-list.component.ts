@@ -1,18 +1,18 @@
-// recipe-list.component.ts
-import { Component, OnInit, Output } from '@angular/core';
-import {NgForOf} from '@angular/common';
-import {RecipeListElementComponent} from '../recipe-list-element/recipe-list-element.component';
+// recipe/recipe-list/recipe-list.component.ts
+import { Component, OnInit } from '@angular/core';
+import { NgFor } from '@angular/common';
+import { RecipeListElementComponent } from '../recipe-list-element/recipe-list-element.component';
+import { RecipeTableComponent } from '../recipe-table/recipe-table.component';
 
 @Component({
   selector: 'app-recipe-list',
+  standalone: true,
+  imports: [NgFor, RecipeListElementComponent, RecipeTableComponent],
   templateUrl: './recipe-list.component.html',
-  imports: [
-    NgForOf,
-    RecipeListElementComponent
-  ],
   styleUrls: ['./recipe-list.component.css']
 })
 export class RecipeListComponent implements OnInit {
+
   recipes: { name: string; ingredients: string[] }[] = [];
 
   ngOnInit(): void {

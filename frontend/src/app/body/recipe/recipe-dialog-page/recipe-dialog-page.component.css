@@ -1,65 +1,19 @@
-/* recipe-dialog-page.component.css */
-/* Overlay (dimmed background) */
-
-  /* Dialog box */
-  .dialogContainer {
-    position: fixed;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    background-color: white;
-    padding: 20px;
-    border-radius: 8px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
-    z-index: 1000;  /* Make sure the dialog is on top of the overlay */
-    width: 300px;
-    max-width: 90%;
-  }
-
-
-
-
-.IngredientsHeader{
-  font-weight: 700;
-}
-
-button {
-  color: white;
-  background-color: #4e5dff;
-  padding: 8px 15px;
-  border: none;
-  cursor: pointer;
-  font-weight: bold;
-  border-radius: 5px;
-}
-
-button:hover {
-  background-color: rgb(60, 75, 240);
-  box-shadow: 2px 2px 8px 2px rgba(0, 0, 0, 0.1);
-  transition: all 0.5s;
-}
-
-button:active {
-  background-color: (40, 60, 220);
-  opacity: 0.8;
-}
-
-#openDialog {
-  height: 50px;
-  width: 50px;
-  padding: 5px;
-  border-radius: 5px;
-  border-color: rgba(0, 0, 0, 0.3);
-  background-color: rgb(23, 16, 206);
-  cursor: pointer;
-}
-
-dialog{
+/* recipe/recipe-dialog-page/recipe-dialog-page.component.css */
+.recipeDialog {
   background-color: #f0f1ff;
   border: 2px solid #bcd4f7;
   border-radius: 15px;
-  box-shadow: 2px 2px 8px 2px rgba(0, 0, 0, 0.1);
+  padding: 20px;
+  max-width: 400px;
 }
 
+.dialogTitle {
+  margin-top: 0;
+  color: #333;
+}
 
-
+.IngredientsHeader {
+  font-weight: 600;
+  color: #444;
+  margin: 10px 0;
+}

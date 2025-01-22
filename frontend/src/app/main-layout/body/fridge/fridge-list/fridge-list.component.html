@@ -1,0 +1,16 @@
+<app-table-background
+  title="Fridge Items"
+  [buttonTemplate]="fridgeButton"
+  [listData]="fridgeItems"
+  [listElementTemplate]="fridgeListElement">
+</app-table-background>
+
+<ng-template #fridgeButton>
+  <div class="button-container">
+    <button class="button" (click)="addFridgeItem()">Add Item</button>
+  </div>
+</ng-template>
+
+<ng-template #fridgeListElement let-item let-i="index">
+  <app-list-item-with-text [fridgeItem]="item"></app-list-item-with-text>
+</ng-template>

@@ -1,24 +1,25 @@
-import { RecipeList } from './models/Recipe';
+import {Recipe} from './models/Recipe';
+import {base_url, getAuthHeaders} from './base_api';
 
-const base_url = "http://localhost:3000/api"
 
-// ! In the model there is a typo in the response
-
-export async function getRecipes(): Promise<RecipeList> {
+export async function getRecipes(): Promise<Recipe[]> {
   const url = `${base_url}/recipes`;
+  console.log(url)
+
   const options: RequestInit = {
-    method: 'GET',
-    headers: { 'Content-Type': 'application/json' },
-  }
+    method: 'POST',
+    headers: getAuthHeaders(),
+  };
 
   try {
     const response = await fetch(url, options);
     if (!response.ok) {
-      throw new Error('Failed to get recipes');
+      const errorText = await response.text();
+      throw new Error(`Failed to get recipes: ${errorText}`);
     }
-    return await response.json() as Promise<RecipeList>;
+    return await response.json();
   } catch (error) {
-    console.error(`Error on getRecipes: ${error}`);
+    console.error(`Error in getRecipes: ${error}`);
     throw error;
   }
 }

@@ -3,8 +3,3 @@ export interface Recipe {
   "IngredientsName": string,
   "recipeDescriptionMarkdown": string
 }
-
-export interface RecipeList {
-  "recipe": Recipe[]
-}
-

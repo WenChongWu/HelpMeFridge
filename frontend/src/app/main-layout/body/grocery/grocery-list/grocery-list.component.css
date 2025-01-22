@@ -1,0 +1,28 @@
+/* List item container */
+.list-item-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  margin-bottom: 10px;
+}
+
+.ingredient-description {
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.add-to-fridge-button {
+  background-color: #4e5dff;
+  color: white;
+  border: none;
+  padding: 5px 10px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.add-to-fridge-button:hover {
+  background-color: #3c4dcc;
+}

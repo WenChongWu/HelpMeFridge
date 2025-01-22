@@ -1,0 +1,15 @@
+.view-desktop-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  width: 100%;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+app-table-background {
+  flex: 1;
+  min-width: 0;
+  box-sizing: border-box;
+}

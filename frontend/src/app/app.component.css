@@ -1,20 +1,16 @@
-/* Hauptlayout */
-.main {
-  display: flex;
-  flex-direction: column;
-  min-height: 100vh;
-  background-color: #f5f5f5;
-  font-family: Arial, sans-serif;
-  margin: 0;
-  box-sizing: border-box;
-}
 
 /* Header */
 app-header {
   width: 100%;
+  height: auto;
   position: sticky;
   top: 0;
   z-index: 1000;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  background-color: rgb(250, 249, 253);
+  padding: 10px 0;
+  display: flex;
+  align-items: center;
 }
 
 /* Body */
@@ -27,11 +23,4 @@ app-header {
   box-sizing: border-box;
   width: 100%;
   gap: 20px;
-}
-
-/* Table-Background-Komponenten */
-app-table-background {
-  flex: 1;
-  max-width: calc(33.33% - 20px);
-  box-sizing: border-box;
 }

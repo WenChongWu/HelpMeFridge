@@ -1,0 +1,7 @@
+<div class="mobile-section">
+  <ng-container [ngSwitch]="selectedSection">
+    <app-fridge-list *ngSwitchCase="'fridge'"></app-fridge-list>
+    <app-grocery-list *ngSwitchCase="'grocery'"></app-grocery-list>
+    <app-recipe-list *ngSwitchCase="'recipe'"></app-recipe-list>
+  </ng-container>
+</div>

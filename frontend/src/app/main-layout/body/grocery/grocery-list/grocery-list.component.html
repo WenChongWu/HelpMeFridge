@@ -1,0 +1,19 @@
+<app-table-background
+  title="Grocery List"
+  [buttonTemplate]="groceryButton"
+  [listData]="groceries"
+  [listElementTemplate]="groceryListElement">
+</app-table-background>
+
+<ng-template #groceryButton>
+  <div class="button-container">
+    <button class="button" (click)="addGroceryItem()">Add Item</button>
+  </div>
+</ng-template>
+
+<ng-template #groceryListElement let-item let-i="index">
+  <app-list-item-with-button
+    [grocery]="item"
+    (removeGroceryItemEvent)="removeGroceryItem(i)">
+  </app-list-item-with-button>
+</ng-template>

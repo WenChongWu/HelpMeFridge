@@ -1,23 +1,21 @@
-<main class="main">
-  <!-- Header-Komponente -->
-  <app-header></app-header>
+<app-header></app-header>
+<div *ngIf="!isMobile; else mobileView" class="desktop-layout">
+  <!-- Desktop View: Render all sections -->
+  <app-view-desktop></app-view-desktop>
+</div>
 
-  <!-- Body-Container -->
-  <section class="body" *ngIf="token!==''">
-    <app-table-background [title]="'Grocery List'" [dialogType] = "'grocery'" >
-      <app-grocery-list></app-grocery-list>
-    </app-table-background>
+<!-- Mobile View -->
+<ng-template #mobileView>
+  <div class="mobile-layout">
+    <!-- Mobile Menu -->
+    <nav class="mobile-menu">
+      <button (click)="selectSection('fridge')">Fridge</button>
+      <button (click)="selectSection('grocery')">Grocery</button>
+      <button (click)="selectSection('recipe')">Recipe</button>
+    </nav>
 
-    <app-table-background [title]="'Fridge Overview'" [dialogType] = "'fridge'">
-      <app-fridge-list></app-fridge-list>
-    </app-table-background>
+    <!-- Display Selected Section -->
+    <app-view-mobile [selectedSection]="selectedSection"></app-view-mobile>
 
-    <app-table-background [title]="'Recipe Suggestions'" [dialogType] = "'recipe'">
-      <app-recipe-list></app-recipe-list>
-    </app-table-background>
-  </section>
-
-  <app-start-page *ngIf="token===''"></app-start-page>
-</main>
-
-<router-outlet></router-outlet>
+    </div>
+</ng-template>

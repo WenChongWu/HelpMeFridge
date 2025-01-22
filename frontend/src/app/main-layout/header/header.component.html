@@ -1,0 +1,8 @@
+<div class="header">
+  <span class="title" routerLink="/">HelpMeFridge</span>
+  <span class="spacer"></span>
+  <div class="profile-button">
+    <app-profile-menu *ngIf="isLoggedIn"></app-profile-menu>
+    <app-profile-dialog *ngIf="!isLoggedIn"></app-profile-dialog>
+  </div>
+</div>

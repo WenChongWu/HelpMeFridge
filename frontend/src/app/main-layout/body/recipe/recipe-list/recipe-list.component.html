@@ -1,0 +1,16 @@
+<app-table-background
+        title="Recipes"
+        [buttonTemplate]="recipeButton"
+        [listData]="recipes"
+        [listElementTemplate]="recipeListElement">
+</app-table-background>
+
+<ng-template #recipeButton>
+    <div class="button-container">
+        <button class="button" (click)="generateRecipes()">Generate</button>
+    </div>
+</ng-template>
+
+<ng-template #recipeListElement let-recipe>
+    <app-recipe-list-element [recipe]="recipe"></app-recipe-list-element>
+</ng-template>

@@ -1,31 +1,35 @@
 import { Component } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
-import { HeaderComponent } from './header/header.component';
-import { TableBackgroundComponent } from './body/table-background/table-background.component';
-import { FridgeListComponent } from './body/fridge/fridge-list/fridge-list.component';
-import { RecipeListComponent } from './body/recipe/recipe-list/recipe-list.component';
-import {GroceryListComponent} from "./body/grocery/grocery-list/grocery-list.component";
-import { StartPageComponent } from "./start-page/start-page.component";
-import { getAuthToken } from '../api/user_api';
-
-//import ngif
 import { NgIf } from '@angular/common';
+import {ViewDesktopComponent} from './main-layout/view-desktop/view-desktop.component';
+import {ViewMobileComponent} from './main-layout/view-mobile/view-mobile.component';
+import {BreakpointsService} from './core/breakpoint.service';
+import {HeaderComponent} from './main-layout/header/header.component';
+
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet,
+  imports: [
+    ViewDesktopComponent,
+    NgIf,
+    ViewMobileComponent,
     HeaderComponent,
-    TableBackgroundComponent,
-    GroceryListComponent,
-    FridgeListComponent,
-    RecipeListComponent,
-    StartPageComponent, NgIf
   ],
   templateUrl: './app.component.html',
   styleUrl: './app.component.css'
 })
 export class AppComponent {
   title = 'HelpMeFridge';
-  token = getAuthToken() || '';
-  isLogged = this.token !== '';
+  isMobile: boolean = false;
+  selectedSection: string = 'fridge';
 
+  constructor(private breakpointsService: BreakpointsService) {}
+
+  ngOnInit(): void {
+    this.breakpointsService.isMobile$.subscribe((isMobile: boolean) => {
+      this.isMobile = isMobile;
+    });
+  }
+
+  selectSection(section: string): void {
+    this.selectedSection = section;
+  }
 }

@@ -1,0 +1,14 @@
+<div class="table-background-container">
+  <!-- Title and Button -->
+  <div class="header-container">
+    <h2 class="table-background-title">{{ title }}</h2>
+    <ng-container *ngTemplateOutlet="buttonTemplate"></ng-container>
+  </div>
+
+  <!-- List Content -->
+  <div class="table-content">
+    <div *ngFor="let item of listData">
+      <ng-container *ngTemplateOutlet="listElementTemplate; context: { $implicit: item }"></ng-container>
+    </div>
+  </div>
+</div>

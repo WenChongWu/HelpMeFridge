@@ -1,131 +1,125 @@
-import { createItemResp, groceryItemListResp, allowdUnitsResp, deletItemResp, putItemResp} from './models/Item';
+import { createItemResp, groceryItemListResp, allowdUnitsResp, deletItemResp, putItemResp } from './models/Item';
+import {base_url, getAuthHeaders} from './base_api';
 
-const base_url = "http://localhost:3000/api"
 
-export async function createItem(token: string, amount: number, unit: string, expiresAt: string, location: string): Promise<createItemResp> {
+export async function createItem(amount: number, unit: string, expiresAt: string, location: string): Promise<createItemResp> {
   const url = `${base_url}/item`;
   const options: RequestInit = {
     method: 'POST',
-    headers: {
-      'Content-Type': 'application/json'
-    },
-    body: JSON.stringify({ amount, unit, expiresAt, location })
-  }
+    headers: getAuthHeaders(),
+    body: JSON.stringify({ amount, unit, expiresAt, location }),
+  };
 
   try {
     const response = await fetch(url, options);
     if (!response.ok) {
-      throw new Error('Failed to create item');
+      const errorText = await response.text();
+      throw new Error(`Failed to create item: ${errorText}`);
     }
-    return await response.json() as Promise<createItemResp>;
+    return await response.json();
   } catch (error) {
-    console.error(`Error on createItem: ${error}`);
+    console.error(`Error in createItem: ${error}`);
     throw error;
   }
 }
 
-export async function getGroceryItemList(token: string): Promise<groceryItemListResp> {
+export async function getGroceryItemList(): Promise<groceryItemListResp> {
   const url = `${base_url}/item/grocery`;
   const options: RequestInit = {
     method: 'GET',
-    headers: {
-      'Content-Type': 'application/json'
-    }
-  }
+    headers: getAuthHeaders(),
+  };
 
   try {
     const response = await fetch(url, options);
     if (!response.ok) {
-      throw new Error('Failed to get grocery items');
+      const errorText = await response.text();
+      throw new Error(`Failed to get grocery items: ${errorText}`);
     }
-    return await response.json() as Promise<groceryItemListResp>;
+    return await response.json();
   } catch (error) {
-    console.error(`Error on getGroceryItems: ${error}`);
+    console.error(`Error in getGroceryItemList: ${error}`);
     throw error;
   }
 }
 
-export async function getFridgeItemList(token: string): Promise<groceryItemListResp> {
+export async function getFridgeItemList(): Promise<groceryItemListResp> {
   const url = `${base_url}/item/fridge`;
   const options: RequestInit = {
     method: 'GET',
-    headers: {
-      'Content-Type': 'application/json'
-    }
-  }
+    headers: getAuthHeaders(),
+  };
 
   try {
     const response = await fetch(url, options);
     if (!response.ok) {
-      throw new Error('Failed to get fridge items');
+      const errorText = await response.text();
+      throw new Error(`Failed to get fridge items: ${errorText}`);
     }
-    return await response.json() as Promise<groceryItemListResp>;
+    return await response.json();
   } catch (error) {
-    console.error(`Error on getFridgeItems: ${error}`);
+    console.error(`Error in getFridgeItemList: ${error}`);
     throw error;
   }
 }
 
-export async function getAllowedUnits(token: string): Promise<allowdUnitsResp> {
+export async function getAllowedUnits(): Promise<allowdUnitsResp> {
   const url = `${base_url}/item/allowedUnits`;
   const options: RequestInit = {
     method: 'GET',
-    headers: {
-      'Content-Type': 'application/json'
-    }
-  }
+    headers: getAuthHeaders(),
+  };
 
   try {
     const response = await fetch(url, options);
     if (!response.ok) {
-      throw new Error('Failed to get allowed units');
+      const errorText = await response.text();
+      throw new Error(`Failed to get allowed units: ${errorText}`);
     }
-    return await response.json() as Promise<allowdUnitsResp>;
+    return await response.json();
   } catch (error) {
-    console.error(`Error on getAllowedUnits: ${error}`);
+    console.error(`Error in getAllowedUnits: ${error}`);
     throw error;
   }
 }
 
-export async function deleteItem(token: string, id: string): Promise<deletItemResp> {
+export async function deleteItem(id: string): Promise<deletItemResp> {
   const url = `${base_url}/item/${id}`;
   const options: RequestInit = {
     method: 'DELETE',
-    headers: {
-      'Content-Type': 'application/json'
-    }
-  }
+    headers: getAuthHeaders(),
+  };
 
   try {
     const response = await fetch(url, options);
     if (!response.ok) {
-      throw new Error('Failed to delete item');
+      const errorText = await response.text();
+      throw new Error(`Failed to delete item: ${errorText}`);
     }
-    return await response.json() as Promise<deletItemResp>;
+    return await response.json();
   } catch (error) {
-    console.error(`Error on deleteItem: ${error}`);
+    console.error(`Error in deleteItem: ${error}`);
     throw error;
   }
 }
 
-export async function putItem(token: string, id: string, amount: number, unit: string, expiresAt: string, location: string): Promise<putItemResp> {
+export async function putItem(id: string, amount: number, unit: string, expiresAt: string, location: string): Promise<putItemResp> {
   const url = `${base_url}/item/${id}`;
   const options: RequestInit = {
     method: 'PUT',
-    headers: {
-      'Content-Type': 'application/json'
-    },
-    body: JSON.stringify({ amount, unit, expiresAt, location })
-  }
+    headers: getAuthHeaders(),
+    body: JSON.stringify({ amount, unit, expiresAt, location }),
+  };
 
   try {
     const response = await fetch(url, options);
     if (!response.ok) {
-      throw new Error('Failed to update item');
+      const errorText = await response.text();
+      throw new Error(`Failed to update item: ${errorText}`);
     }
-    return await response.json() as Promise<putItemResp>;
+    return await response.json();
   } catch (error) {
-    console.error(`Error on putItem: ${error}`);
+    console.error(`Error in putItem: ${error}`);
     throw error;
   }
 }

@@ -1,31 +1,25 @@
-import {getProfileResp, loginUserResp, registerUserResp} from './models/User';
-
-
-const base_url = "http://localhost:3000/api"
-
-// * This is not a good practice, but for the sake of simplicity, we will use it
-// * For cookie, we need to restructure the code to use the cookie library
-// * For now, we will use this global variable
-let authToken: string = '';
+import { getProfileResp, loginUserResp, registerUserResp } from './models/User';
+import {base_url} from './base_api';
 
 export async function registerUser(username: string, email: string, password: string): Promise<registerUserResp> {
   const url = `${base_url}/register`;
   const options: RequestInit = {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ username, email, password })
-  }
+    body: JSON.stringify({ username, email, password }),
+  };
 
   try {
     const response = await fetch(url, options);
     if (!response.ok) {
-      throw new Error('Failed to register user');
+      const errorText = await response.text();
+      throw new Error(`Register failed: ${errorText}`);
     }
-    const responseJSON = await response.json() as registerUserResp;
-    authToken = responseJSON.token;
+    const responseJSON: registerUserResp = await response.json();
+    setAuthToken(responseJSON.token);
     return responseJSON;
   } catch (error) {
-    console.error(`Error on registerUser: ${error}`);
+    console.error(`Error in registerUser: ${error}`);
     throw error;
   }
 }
@@ -35,56 +29,63 @@ export async function loginUser(email: string, password: string): Promise<loginU
   const options: RequestInit = {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ email, password })
+    body: JSON.stringify({ email, password }),
   };
 
   try {
     const response = await fetch(url, options);
     if (!response.ok) {
-      throw new Error('Failed to login user');
+      const errorText = await response.text();
+      throw new Error(`Login failed: ${errorText}`);
     }
-
-    const responseJSON = await response.json() as loginUserResp;
-    authToken = responseJSON.token;
+    const responseJSON: loginUserResp = await response.json();
+    setAuthToken(responseJSON.token);
     return responseJSON;
   } catch (error) {
-    console.error(`Error on loginUser: ${error}`);
+    console.error(`Error in loginUser: ${error}`);
     throw error;
   }
 }
 
-
-
-export async function getUserInfo(token: string): Promise<getProfileResp> {
+export async function getUserInfo(): Promise<getProfileResp> {
+  const token = getAuthToken();
   const url = `${base_url}/profile`;
   const options: RequestInit = {
-    method: 'POST',
+    method: 'GET',
     headers: {
       'Content-Type': 'application/json',
-      'Authorization': `Bearer ${token}`
+      ...getAuthHeaders(),
     },
-  }
+  };
 
   try {
-    const response = await fetch(url);
+    const response = await fetch(url, options);
     if (!response.ok) {
-      throw new Error('Failed to get user info');
+      const errorText = await response.text();
+      throw new Error(`Failed to fetch user info: ${errorText}`);
     }
-    return await response.json() as Promise<getProfileResp>;
+    return await response.json();
   } catch (error) {
-    console.error(`Error on getUserInfo: ${error}`);
+    console.error(`Error in getUserInfo: ${error}`);
     throw error;
   }
 }
 
-export function getAuthToken(): string{
-  return authToken || '';
+// Token management
+export function getAuthToken(): string {
+  return localStorage.getItem('authToken') || '';
+}
+
+export function setAuthToken(token: string): void {
+  localStorage.setItem('authToken', token);
 }
 
 export function deleteAuthToken(): void {
-  authToken = '';
+  localStorage.removeItem('authToken');
 }
 
-
-
-
+// Utility for headers
+function getAuthHeaders(): HeadersInit {
+  const token = getAuthToken();
+  return token ? { Authorization: `Bearer ${token}` } : {};
+}

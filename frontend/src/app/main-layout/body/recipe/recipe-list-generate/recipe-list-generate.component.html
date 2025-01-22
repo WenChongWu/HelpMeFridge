@@ -1,0 +1,9 @@
+<!-- A container to align the "Generate" button to the right, same style as "Add Item" -->
+<div class="generate-button-container">
+  <button class="addButton" (click)="onGenerateClick()">Generate</button>
+</div>
+
+<!-- Once we have fetched recipes, render them in <app-recipe-list>. -->
+<app-recipe-list *ngIf="recipes.length > 0" [recipes]="recipes">
+</app-recipe-list>
+

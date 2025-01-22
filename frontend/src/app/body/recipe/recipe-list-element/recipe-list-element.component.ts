@@ -1,3 +1,4 @@
+// recipe-list-element.component.ts
 import { Component, Input, Output, EventEmitter } from '@angular/core';
 import { RecipeDialogPageComponent } from '../recipe-dialog-page/recipe-dialog-page.component';
 @Component({
@@ -8,5 +9,5 @@ import { RecipeDialogPageComponent } from '../recipe-dialog-page/recipe-dialog-p
 })
 export class RecipeListElementComponent {
   @Input() recipe!: { name: string; ingredients: string[] };
- 
+
 }

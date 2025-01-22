@@ -1,3 +1,4 @@
+// start-page.component.ts
 import { Component } from '@angular/core';
 
 @Component({

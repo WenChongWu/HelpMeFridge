@@ -1,3 +1,4 @@
+// list-item-with-button.component.ts
 import { Component, Output, Input, ViewChild,AfterViewInit, ElementRef, viewChild, EventEmitter } from '@angular/core';
 import { SharedServiceAddItemToFridgeComponent } from '../../fridge/shared-service-add-item-to-fridge/shared-service-add-item-to-fridge.component';
 
@@ -9,7 +10,7 @@ import { SharedServiceAddItemToFridgeComponent } from '../../fridge/shared-servi
 })
 export class ListItemWithButtonComponent implements AfterViewInit {
 
-  constructor (private sharedServiceAddToFridge: SharedServiceAddItemToFridgeComponent){}  
+  constructor (private sharedServiceAddToFridge: SharedServiceAddItemToFridgeComponent){}
 
   //make to a structure with array
   @Input() grocery!: { ingredientName: string; amount: number; unit: string };
@@ -25,7 +26,7 @@ export class ListItemWithButtonComponent implements AfterViewInit {
 
 
     this.dialogAddToFridge.nativeElement.showModal();
-  
+
 
 
   }
@@ -44,7 +45,7 @@ export class ListItemWithButtonComponent implements AfterViewInit {
       this.closeAddToFridgeDialog();
       this.removeGroceryItemEvent.emit();
 
-      
+
     }
 
 
@@ -52,7 +53,7 @@ export class ListItemWithButtonComponent implements AfterViewInit {
   }
 
   closeAddToFridgeDialog() : void{
-    
+
     this.dialogAddToFridge.nativeElement.close();
 
   }

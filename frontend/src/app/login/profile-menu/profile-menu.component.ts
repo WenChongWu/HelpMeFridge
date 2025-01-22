@@ -1,3 +1,4 @@
+// profile-menu.component.ts
 import { Component, HostListener } from '@angular/core';
 import { MatIcon } from '@angular/material/icon';
 

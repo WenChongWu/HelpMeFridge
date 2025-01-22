@@ -1,3 +1,4 @@
+// shared-service-fridge.component.ts
 import { Component } from '@angular/core';
 import { Injectable } from '@angular/core';
 import { Subject } from 'rxjs';
@@ -29,7 +30,7 @@ export class SharedServiceFridgeComponent {
   }
 
   clearArray() {
-    this.sharedArray = []; 
+    this.sharedArray = [];
     this.sharedArraySubject.next([...this.sharedArray]);
   }
 

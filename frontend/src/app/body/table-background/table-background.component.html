@@ -1,3 +1,4 @@
+<!-- table-background.component.html -->
 <div class="table-background-container">
 
   <div class = "header-container">
@@ -6,7 +7,7 @@
       <button #AddItemButton class = "addButton" (click) = "onAddItemClick()">Add Item</button>
     </div>
   </div>
-  
+
   <div class="table-content">
     <ng-content></ng-content>
   </div>
@@ -24,7 +25,7 @@
   <input type="text" #unitFridge placeholder="Enter unit" required />
   <input type="text" #dateFridge placeholder="Enter expiry date" required />
   </form>
-  
+
   <div class="form-actions">
     <button class = "closeButton" #closeButtonFridge (click) = "closeFridgeDialog()" class="closeDialog2">Close</button>
     <button type="button" class="submitButton" (click)="submitFridge()">Submit</button>
@@ -43,7 +44,7 @@
     <input type="number" id="amount"  placeholder="Enter amount" required />
     <input type="text" id = "unit" placeholder="Enter unit" required />
   </form>
-  
+
   <div class="form-actions">
     <button class = "closeButton" #closeButtonGrocery (click) = "closeGroceryDialog()" class="closeDialog2">Close</button>
     <button type="button" class="submitButton" (click)="submitGrocery()">Submit</button>

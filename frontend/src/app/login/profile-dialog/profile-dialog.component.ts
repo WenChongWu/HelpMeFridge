@@ -1,3 +1,4 @@
+// profile-dialog.component.ts
 import { Component, Input, Output, EventEmitter, AfterViewInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { MatIcon } from '@angular/material/icon';

@@ -1,3 +1,4 @@
+// recipe-dialog-page.component.ts
 import { Component, EventEmitter, Input, Output, ElementRef, AfterViewInit, ViewChild } from '@angular/core';
 import { RecipeListElementComponent } from '../recipe-list-element/recipe-list-element.component';
 import {NgForOf} from '@angular/common';
@@ -19,7 +20,7 @@ export class RecipeDialogPageComponent {
   @ViewChild('openButton') openButtonRef!: ElementRef<HTMLElement>;
   @ViewChild('closeButton') closeButtonRef!: ElementRef<HTMLElement>;
 
-  
+
   cookRecipe(): void {
     this.cookRecipeClick.emit();
   }
@@ -33,6 +34,6 @@ export class RecipeDialogPageComponent {
     closeButton.addEventListener('click', () => dialog.close());
   }
 
-  
+
 
 }

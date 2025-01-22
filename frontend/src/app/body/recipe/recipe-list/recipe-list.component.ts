@@ -1,3 +1,4 @@
+// recipe-list.component.ts
 import { Component, OnInit, Output } from '@angular/core';
 import {NgForOf} from '@angular/common';
 import {RecipeListElementComponent} from '../recipe-list-element/recipe-list-element.component';

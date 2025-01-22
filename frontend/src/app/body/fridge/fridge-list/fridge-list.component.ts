@@ -1,3 +1,4 @@
+// fridge-list.component.ts
 import {Component, OnInit} from '@angular/core';
 import {NgForOf} from '@angular/common';
 import { ListItemWithTextComponent } from '../list-item-with-text/list-item-with-text.component';
@@ -13,15 +14,15 @@ import { SharedServiceAddItemToFridgeComponent } from '../shared-service-add-ite
 })
 export class FridgeListComponent implements OnInit  {
   items: { ingredientName: string, ingredientAmount: number, ingredientUnit: string, expiryDate: string }[] = [];
-  
-  sharedArray: any[] = []; 
+
+  sharedArray: any[] = [];
   private sharedArraySubscription!: Subscription;
 
   sharedArrayAddToFridge : any[] = [];
   private sharedArraySubscriptionAddToFridge !: Subscription;
 
   constructor(private sharedService: SharedServiceFridgeComponent, private sharedServiceAddToFridge : SharedServiceAddItemToFridgeComponent) {}
-  
+
   ngOnInit(): void {
     this.items = [
       { ingredientName: 'Milk', ingredientAmount: 1, ingredientUnit: 'litre', expiryDate: '2021-12-01' },

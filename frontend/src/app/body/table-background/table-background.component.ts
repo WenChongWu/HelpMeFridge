@@ -1,7 +1,6 @@
-import { Input,Component, AfterViewInit, ViewChild, ElementRef, viewChild, EventEmitter,Output } from '@angular/core';
-//import { AddItemGroceryItemDialogComponent } from '../grocery/add-item-grocery-item-dialog/add-item-grocery-item-dialog.component';
+// table-background.component.ts
+import { Input,Component, AfterViewInit, ViewChild, ElementRef, EventEmitter,Output } from '@angular/core';
 import {NgIf} from '@angular/common';
-import { OutletContext } from '@angular/router';
 import { SharedServiceGroceryComponent } from '../grocery/shared-service-grocery/shared-service-grocery.component';
 import { SharedServiceFridgeComponent } from '../fridge/shared-service-fridge/shared-service-fridge.component';
 
@@ -15,8 +14,8 @@ export class TableBackgroundComponent implements AfterViewInit{
 
   @Input() title: string = 'Default Title';
   @Input() items = [];
-  @Input() dialogType!: string; 
-  
+  @Input() dialogType!: string;
+
   constructor(private sharedService: SharedServiceGroceryComponent, private sharedServiceFridge: SharedServiceFridgeComponent) {}
 
   ngAfterViewInit() {}
@@ -66,7 +65,7 @@ export class TableBackgroundComponent implements AfterViewInit{
 
     if(tamount && tunit && tname){
 
-      
+
 
       const groceryItem = {ingredientName : tname, amount : parseInt(tamount,10), unit : tunit};
       this.submitGroceryEvent.emit(groceryItem);
@@ -82,8 +81,8 @@ export class TableBackgroundComponent implements AfterViewInit{
     }
 
   }
- 
-  
+
+
   submitFridge() : void{
 
 
@@ -108,7 +107,7 @@ export class TableBackgroundComponent implements AfterViewInit{
       this.submitFridgeEvent.emit(fridgeItem);
       this.sharedServiceFridge.addVariables(fridgeItem);
       this.closeFridgeDialog();
-      
+
       this.amountFridge.nativeElement.value = '';
       this.nameFridge.nativeElement.value   = '';
       this.unitFridge.nativeElement.value   = '';
@@ -127,7 +126,7 @@ export class TableBackgroundComponent implements AfterViewInit{
 
   submitFridge(): void {
 
-   
+
 
     const { name, amount, unit, expiryDate } = this.fridgeItem;
 
@@ -143,7 +142,7 @@ export class TableBackgroundComponent implements AfterViewInit{
       this.closeFridgeDialog();
     }
   }
- 
+
   */
 
 

@@ -1,3 +1,4 @@
+// header.component.ts
 import {Component, inject, Input, model, signal} from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { MatIconModule} from '@angular/material/icon';

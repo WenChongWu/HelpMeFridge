@@ -1,5 +1,5 @@
 // item_api.ts
-import { createItemResp, groceryItemListResp, allowdUnitsResp, deletItemResp, putItemResp} from './models/Item';
+import { createItemResp, groceryItemListResp, allowedUnitsResp, deleteItemResp, putItemResp} from './models/Item';
 import {getAuthToken} from './user_api';
 import { base_url } from './base_api';
 
@@ -97,7 +97,7 @@ export async function getFridgeItemList(): Promise<groceryItemListResp> {
   }
 }
 
-export async function getAllowedUnits(): Promise<allowdUnitsResp> {
+export async function getAllowedUnits(): Promise<allowedUnitsResp> {
   const token = getAuthToken();
   const url = `${base_url}/item/allowedUnits`;
   const options: RequestInit = {
@@ -113,14 +113,14 @@ export async function getAllowedUnits(): Promise<allowdUnitsResp> {
     if (!response.ok) {
       throw new Error('Failed to get allowed units');
     }
-    return await response.json() as Promise<allowdUnitsResp>;
+    return await response.json() as Promise<allowedUnitsResp>;
   } catch (error) {
     console.error(`Error on getAllowedUnits: ${error}`);
     throw error;
   }
 }
 
-export async function deleteItem(id: string): Promise<deletItemResp> {
+export async function deleteItem(id: string): Promise<deleteItemResp> {
   const token = getAuthToken();
   const url = `${base_url}/item/${id}`;
   const options: RequestInit = {
@@ -136,7 +136,7 @@ export async function deleteItem(id: string): Promise<deletItemResp> {
     if (!response.ok) {
       throw new Error('Failed to delete item');
     }
-    return await response.json() as Promise<deletItemResp>;
+    return await response.json() as Promise<deleteItemResp>;
   } catch (error) {
     console.error(`Error on deleteItem: ${error}`);
     throw error;

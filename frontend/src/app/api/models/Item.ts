@@ -1,5 +1,6 @@
 // Item.ts
 export interface Item{
+  "username": string,
   "name": string,
   "amount": number,
   "unit": string,
@@ -18,14 +19,14 @@ export interface groceryItemListResp extends Array<Item> {}
 
 export interface fridgeItemListResp  extends Array<Item> {}
 
-export interface allowdUnitsResp {
+export interface allowedUnitsResp {
   "allowedUnits": string[]
 }
 
-export interface deletItemResp {
+export interface deleteItemResp {
   "message": string,
   "item": Item
 }
 
-export type putItemResp = deletItemResp;
+export type putItemResp = deleteItemResp;
 

@@ -1,3 +1,4 @@
+//recipeController.js
 const OpenAI = require('openai');
 const { Item, ALLOWED_UNITS} = require('../models/Item');
 
@@ -5,7 +6,10 @@ const openai = new OpenAI();
 
 const generateRecipes = async (req, res) => {
     try {
-        const fridgeItems = await Item.find({ location: 'fridge' });
+        const fridgeItems = await Item.find({
+            location: 'fridge',
+            user: req.user.id
+        });
 
         if (!fridgeItems.length) {
             return res.status(400).json({ error: 'No items found in the fridge to generate recipes.' });

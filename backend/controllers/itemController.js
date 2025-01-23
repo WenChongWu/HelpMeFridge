@@ -1,3 +1,4 @@
+//itemController.js
 const { Item, ALLOWED_UNITS } = require('../models/item');
 
 /**
@@ -20,6 +21,7 @@ const createItem = async (req, res, next) => {
         }
 
         const newItem = new Item({
+            user: req.user.id,
             name,
             amount,
             unit,
@@ -44,7 +46,10 @@ const createItem = async (req, res, next) => {
  */
 const getGroceryListItems = async (req, res, next) => {
     try {
-        const groceryItems = await Item.find({ location: 'groceryList' });
+        const groceryItems = await Item.find({
+            location: 'groceryList',
+            user: req.user.id
+        });
         res.status(200).json(groceryItems);
     } catch (error) {
         next(error);
@@ -58,7 +63,10 @@ const getGroceryListItems = async (req, res, next) => {
  */
 const getFridgeItems = async (req, res, next) => {
     try {
-        const fridgeItems = await Item.find({ location: 'fridge' });
+        const fridgeItems = await Item.find({
+            location: 'fridge',
+            user: req.user.id
+        });
         res.status(200).json(fridgeItems);
     } catch (error) {
         next(error);
@@ -86,7 +94,10 @@ const getUnits = (req, res) => {
 const deleteGroceryItem = async (req, res, next) => {
     try {
         const { id } = req.params;
-        const deletedItem = await Item.findByIdAndDelete(id);
+        const deletedItem = await Item.findOneAndDelete({
+            _id: id,
+            user: req.user.id
+        });
 
         if (!deletedItem) {
             return res.status(404).json({ message: 'Item not found.' });
@@ -117,10 +128,10 @@ const updateItem = async (req, res, next) => {
         }
 
         // Find and update item
-        const updatedItem = await Item.findByIdAndUpdate(
-            id,
+        const updatedItem = await Item.findOneAndUpdate(
+            { _id: id, user: req.user.id },
             { name, amount, unit, expiresAt, location },
-            { new: true } // Return the updated document
+            { new: true }
         );
 
         if (!updatedItem) {

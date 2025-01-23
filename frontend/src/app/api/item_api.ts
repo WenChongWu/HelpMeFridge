@@ -13,7 +13,8 @@ export async function createItem(
   const token = getAuthToken();
   const url = `${base_url}/item/create`;
 
-  const body: Record<string, any> = { name, amount, unit, location };
+  const body: Record<string, any> = { name, amount, unit, location, expiresAt };/*
+  const body = JSON.stringify({ name, amount, unit, expiresAt, location })*/
 
   const options: RequestInit = {
     method: "POST",

@@ -14,7 +14,7 @@
 
   <dialog class="recipe-dialog" [open]="showDialog">
     <div class="dialog-content">
-      <h2>{{ recipe.recipeName }}</h2>
+      <h2>{{ recipe.recipeName }} - {{ recipe.recipeName }}</h2>
 
       <div class="ingredients-section">
         <h3>Ingredients:</h3>
@@ -30,6 +30,12 @@
         <div class="markdown-content"
              [innerHTML]="recipe.recipeExtensiveDescriptionMarkdown | markdown">
         </div>
+      </div>
+
+      <div class="cook-section">
+        <button class="cook-button" (click)="onCookRecipe()">
+          Cook Recipe and Remove Items
+        </button>
       </div>
 
       <button class="close-button" (click)="showDialog = false">Close</button>

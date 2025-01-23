@@ -91,3 +91,20 @@
   border-radius: 5px;
   cursor: pointer;
 }
+
+.cook-section {
+  margin-top: 20px;
+  padding-top: 15px;
+  border-top: 1px solid #bcd4f7;
+}
+
+.cook-button {
+  background-color: #4CAF50 !important;
+  width: 100%;
+  padding: 10px !important;
+  margin: 10px 0 !important;
+}
+
+.cook-button:hover {
+  background-color: #45a049 !important;
+}

@@ -106,7 +106,7 @@ const deleteGroceryItem = async (req, res, next) => {
  * @route   PUT /groceryItem/:id
  * @access  Protected
  */
-const updateGroceryItem = async (req, res, next) => {
+const updateItem = async (req, res, next) => {
     try {
         const { id } = req.params;
         const { name, amount, unit, expiresAt, location } = req.body;
@@ -142,5 +142,5 @@ module.exports = {
     getFridgeItems,
     getUnits,
     deleteGroceryItem,
-    updateGroceryItem,
+    updateGroceryItem: updateItem,
 };

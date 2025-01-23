@@ -36,6 +36,7 @@ export class FridgeTableComponent implements OnInit {
 
   async submitForm() {
     try {
+      console.log("Expires at: ", this.fridgeItem.expiresAt);
       await createItem(
         this.fridgeItem.name,
         this.fridgeItem.amount,

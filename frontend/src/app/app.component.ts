@@ -6,7 +6,6 @@ import {getAuthToken} from './api/user_api';
 import {GroceryTableComponent} from './body/grocery/grocery-table/grocery-table.component';
 import {GroceryListComponent} from './body/grocery/grocery-list/grocery-list.component';
 import {FridgeTableComponent} from './body/fridge/fridge-table/fridge-table.component';
-import {FridgeListComponent} from './body/fridge/fridge-list/fridge-list.component';
 import {RecipeTableComponent} from './body/recipe/recipe-table/recipe-table.component';
 import {RecipeListComponent} from './body/recipe/recipe-list/recipe-list.component';
 import {StartPageComponent} from './start-page/start-page.component';
@@ -20,7 +19,6 @@ import {StartPageComponent} from './start-page/start-page.component';
     GroceryTableComponent,
     GroceryListComponent,
     FridgeTableComponent,
-    FridgeListComponent,
     RecipeTableComponent,
     RecipeListComponent,
     StartPageComponent

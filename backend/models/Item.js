@@ -1,6 +1,6 @@
 const mongoose = require('mongoose');
 
-const ALLOWED_UNITS = ['piece', 'kg', 'g', 'liter', 'ml', 'pack', 'dozen'];
+const ALLOWED_UNITS = ['piece', 'g', 'ml'];
 
 const ItemSchema = new mongoose.Schema({
     name: { type: String, required: true },

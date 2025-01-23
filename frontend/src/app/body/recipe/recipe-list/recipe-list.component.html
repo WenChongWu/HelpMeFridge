@@ -5,7 +5,8 @@
 
   <app-recipe-list-element
     *ngFor="let recipe of recipes"
-    [recipe]="recipe">
+    [recipe]="recipe"
+    (itemsUpdated)="loadRecipes()">
   </app-recipe-list-element>
 
   <div *ngIf="!isLoading && !errorMessage && recipes.length === 0" class="empty">

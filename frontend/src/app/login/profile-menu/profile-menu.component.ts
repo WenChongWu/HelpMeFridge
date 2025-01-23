@@ -1,17 +1,14 @@
 // profile-menu.component.ts
 import { Component, HostListener } from '@angular/core';
 import { MatIcon } from '@angular/material/icon';
-
-// import ngif and ngfor
 import { NgIf } from '@angular/common';
-import { NgForOf } from '@angular/common';
 
 import { deleteAuthToken } from '../../api/user_api';
 @Component({
   selector: 'app-profile-menu',
   templateUrl: './profile-menu.component.html',
   styleUrls: ['./profile-menu.component.css'],
-  imports: [MatIcon, NgIf, NgForOf],
+  imports: [MatIcon, NgIf],
 })
 export class ProfileMenuComponent {
 

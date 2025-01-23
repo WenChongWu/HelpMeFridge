@@ -1,20 +1,26 @@
-import { Component, Input, Output, EventEmitter} from '@angular/core';
+// fridge/list-item-with-text/list-item-with-text.component.ts
+import { Component, Input, Output, EventEmitter } from '@angular/core';
+import { deleteItem } from '../../../api/item_api';
+import { DatePipe } from '@angular/common';
+import { Item } from '../../../api/models/Item';
 
 @Component({
   selector: 'app-list-item-with-text',
-  imports: [],
+  standalone: true,
   templateUrl: './list-item-with-text.component.html',
-  styleUrl: './list-item-with-text.component.css'
+  imports: [DatePipe],
+  styleUrls: ['./list-item-with-text.component.css']
 })
-
 export class ListItemWithTextComponent {
+  @Input() item!: Item;
+  @Output() deleteItemEvent = new EventEmitter<string>();
 
-  @Input() item !: { ingredientName: string, ingredientAmount: number, ingredientUnit: string, expiryDate: string };
-  @Output() removeFridgeItemEvent = new EventEmitter<void>();
-  
-  removeItemFridge() {
-    this.removeFridgeItemEvent.emit();
-
+  async deleteItem() {
+    try {
+      await deleteItem(this.item._id);
+      this.deleteItemEvent.emit(this.item._id);
+    } catch (error) {
+      console.error('Failed to delete item:', error);
+    }
   }
-
 }

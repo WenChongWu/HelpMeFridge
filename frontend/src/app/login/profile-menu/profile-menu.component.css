@@ -1,0 +1,86 @@
+/* profile-menu.component.css */
+button{
+  height: 50px;
+  width: 50px;
+  padding: 5px;
+  padding-top: 5px;
+  padding-bottom: 0px;
+  border-radius: 5px;
+  border-color: rgba(0, 0, 0, 0.3);
+  background-color: white;
+  cursor: pointer;
+  align-items: center;
+}
+
+.popup-menu {
+  position: absolute;
+  top: 50px;
+  right: 0;
+  width: 300px;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+  z-index: 1000;
+}
+
+.popup-header {
+  background-color: #f0f1ff;
+  color: black;
+  padding: 20px;
+  border-top-left-radius: 10px;
+  border-top-right-radius: 10px;
+}
+
+.profile-info {
+  display: flex;
+  align-items: center;
+}
+
+.profile-picture{
+  width: 40px;
+  height: 25px;
+  margin: 10px;
+  align-items: center;
+  padding: 5px;
+  border-radius: 5px;
+
+}
+
+.user-details h5 {
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+.user-details p {
+  margin: 5px 0 0;
+  font-size: 0.9rem;
+  opacity: 0.9;
+}
+
+.popup-section {
+  padding: 15px 20px;
+  border-top: 1px solid #eee;
+}
+
+.popup-section h4 {
+  margin: 0 0 10px;
+  font-size: 1rem;
+  color: #555;
+}
+
+.menu-item {
+  display: block;
+  width: 100%;
+  padding: 10px;
+  text-align: left;
+  background: none;
+  border: none;
+  font-size: 1rem;
+  color: #333;
+  cursor: pointer;
+}
+
+.menu-item:hover {
+  background-color: #f4f4f4;
+  transition: 0.5;
+}

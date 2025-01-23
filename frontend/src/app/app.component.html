@@ -1,21 +1,81 @@
-<main class="main">
-  <!-- Header-Komponente -->
-  <app-header></app-header>
+<!-- app.component.html -->
+<ng-template #startPage>
+  <app-header [isLoggedIn]="false"></app-header>
+  <app-start-page></app-start-page>
+</ng-template>
 
-  <!-- Body-Container -->
-  <section class="body">
-    <app-table-background [title]="'Grocery List'" [dialogType] = "'grocery'" >
-      <app-grocery-list></app-grocery-list>
-    </app-table-background>
+<ng-container *ngIf="isLogged; else startPage">
+  <app-header [isLoggedIn]="true"></app-header>
 
-    <app-table-background [title]="'Fridge Overview'" [dialogType] = "'fridge'">
-      <app-fridge-list></app-fridge-list>
-    </app-table-background>
+  <main class="main container-fluid">
+    <!-- Mobile Nav -->
+    <nav class="d-lg-none navbar" *ngIf="isLogged">
+      <ul class="menu">
+        <li>
+          <a href="javascript:void(0);"
+             [class.active]="selectedTab === 'grocery'"
+             (click)="selectTab('grocery')">
+            Grocery List
+          </a>
+        </li>
+        <li>
+          <a href="javascript:void(0);"
+             [class.active]="selectedTab === 'fridge'"
+             (click)="selectTab('fridge')">
+            Fridge Overview
+          </a>
+        </li>
+        <li>
+          <a href="javascript:void(0);"
+             [class.active]="selectedTab === 'recipe'"
+             (click)="selectTab('recipe')">
+            Recipe Suggestions
+          </a>
+        </li>
+      </ul>
+    </nav>
 
-    <app-table-background [title]="'Recipe Suggestions'" [dialogType] = "'recipe'">
-      <app-recipe-list></app-recipe-list>
-    </app-table-background>
-  </section>
-</main>
+    <!-- Desktop View -->
+    <div class="row d-none d-lg-flex">
+      <!-- Grocery List -->
+      <div class="col-12 col-md-6 col-lg-4">
+        <app-grocery-table
+          (itemRemoved)="handleFridgeUpdate()">
+        </app-grocery-table>
+      </div>
 
-<router-outlet></router-outlet>
+      <!-- Fridge Overview -->
+      <div class="col-12 col-md-6 col-lg-4">
+        <app-fridge-table>
+        </app-fridge-table>
+      </div>
+
+      <!-- Recipe Suggestions -->
+      <div class="col-12 col-md-6 col-lg-4">
+        <app-recipe-table>
+          <app-recipe-list></app-recipe-list>
+        </app-recipe-table>
+      </div>
+    </div>
+
+    <!-- Mobile View -->
+    <div class="row d-lg-none">
+      <div class="col-12">
+        <section *ngIf="selectedTab === 'grocery'" class="tab-content">
+          <app-grocery-table>
+            <app-grocery-list></app-grocery-list>
+          </app-grocery-table>
+        </section>
+        <section *ngIf="selectedTab === 'fridge'" class="tab-content">
+          <app-fridge-table>
+          </app-fridge-table>
+        </section>
+        <section *ngIf="selectedTab === 'recipe'" class="tab-content">
+          <app-recipe-table>
+            <app-recipe-list></app-recipe-list>
+          </app-recipe-table>
+        </section>
+      </div>
+    </div>
+  </main>
+</ng-container>

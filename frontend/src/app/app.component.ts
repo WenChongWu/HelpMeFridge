@@ -1,22 +1,47 @@
-import { Component } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+// app.component.ts
+import {Component, ViewChild} from '@angular/core';
 import { HeaderComponent } from './header/header.component';
-import { TableBackgroundComponent } from './body/table-background/table-background.component';
-import { FridgeListComponent } from './body/fridge/fridge-list/fridge-list.component';
-import { RecipeListComponent } from './body/recipe/recipe-list/recipe-list.component';
-import {GroceryListComponent} from "./body/grocery/grocery-list/grocery-list.component";
+import { NgIf } from '@angular/common';
+import {getAuthToken} from './api/user_api';
+import {GroceryTableComponent} from './body/grocery/grocery-table/grocery-table.component';
+import {GroceryListComponent} from './body/grocery/grocery-list/grocery-list.component';
+import {FridgeTableComponent} from './body/fridge/fridge-table/fridge-table.component';
+import {RecipeTableComponent} from './body/recipe/recipe-table/recipe-table.component';
+import {RecipeListComponent} from './body/recipe/recipe-list/recipe-list.component';
+import {StartPageComponent} from './start-page/start-page.component';
+
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet,
-            HeaderComponent,
-            TableBackgroundComponent,
-            GroceryListComponent,
-            FridgeListComponent,
-            RecipeListComponent],
+  standalone: true,
+  imports: [
+    HeaderComponent,
+    NgIf,
+    GroceryTableComponent,
+    GroceryListComponent,
+    FridgeTableComponent,
+    RecipeTableComponent,
+    RecipeListComponent,
+    StartPageComponent
+  ],
   templateUrl: './app.component.html',
   styleUrl: './app.component.css'
 })
 export class AppComponent {
-  title = 'HelpMeFridge';
+  @ViewChild(GroceryTableComponent) groceryTableComponent?: GroceryTableComponent;
+  @ViewChild(FridgeTableComponent) fridgeTableComponent?: FridgeTableComponent;
 
+  title = 'HelpMeFridge';
+  token = getAuthToken() || '';
+  isLogged = !!this.token;
+  selectedTab: string = 'grocery';
+
+  selectTab(tab: string): void {
+    this.selectedTab = tab;
+  }
+
+  handleFridgeUpdate() {
+    console.log('Fridge updated');
+    this.groceryTableComponent?.loadItems();
+    this.fridgeTableComponent?.loadItems();
+  }
 }

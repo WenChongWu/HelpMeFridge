@@ -1,0 +1,96 @@
+<!-- profile-dialog.component.ts -->
+
+<button id="openDialog" (click)="handleClick()">
+  <mat-icon class="profile-icon">account_circle</mat-icon>
+</button>
+
+<!-- LOGIN> -->
+<dialog id="login-dialog" aria-labelledby="dialog-title" aria-describedby="dialog-description">
+  <h1 id="dialog-title">Login</h1>
+  <p id="dialog-description">Please enter your credentials to login or register.</p>
+
+  <!-- Attach (ngSubmit) to the form element -->
+  <form (ngSubmit)="login()">
+    <label for="email">Email:</label>
+    <input
+      id="email"
+      type="email"
+      required
+      [(ngModel)]="user.email"
+      name="email"> <br>
+
+    <label for="password">Password:</label>
+    <input
+      id="password"
+      type="password"
+      required
+      [(ngModel)]="user.password"
+      name="password"> <br>
+
+    <div class="form-actions">
+      <!-- Ensure buttons have unique IDs -->
+      <button
+        id="closeLoginDialog"
+        type="button"
+        (click)="logindialog?.close()">Cancel</button>
+      <div class="right-buttons">
+        <button
+          id="open-register-dialog"
+          type="button"
+          (click)="handleClick(); logindialog?.close()"> Register</button>
+        <!-- Submit button triggers form submission -->
+        <button
+          id="login-btn"
+          type="submit">Login</button>
+      </div>
+    </div>
+  </form>
+</dialog>
+
+
+
+<!-- REGISTER> -->
+<dialog id="register-dialog" aria-labelledby="dialog-title" aria-describedby="dialog-description">
+  <h1 id="dialog-title">Register</h1>
+  <p id="dialog-description">Please enter your credentials for registration.</p>
+
+  <form (ngSubmit)="register()">
+    <label for="username">Username:</label>
+    <input
+      id="username"
+      type="text"
+      required
+      [(ngModel)]="user.username"
+      name="username"> <br>
+
+    <label for="email">Email:</label>
+    <input
+      id="email"
+      name="email"
+      type="email"
+      required
+      [(ngModel)]="user.email" /> <br>
+
+    <label for="password">Password:</label>
+    <input
+      id="password"
+      type="password"
+      required
+      [(ngModel)]="user.password"
+      name="password"/> <br>
+
+    <div class="form-actions">
+      <!-- Unique ID for register dialog's close button -->
+      <button
+        id="closeRegisterDialog"
+        type="button"
+        (click)="registerdialog?.close()">Cancel</button>
+      <div class="right-buttons">
+        <!-- Submit button triggers form submission -->
+        <button
+          id="register-btn"
+          type="submit">Register</button>
+      </div>
+    </div>
+  </form>
+</dialog>

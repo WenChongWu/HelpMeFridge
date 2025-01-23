@@ -1,0 +1,29 @@
+<!-- grocery/grocery-table/grocery-table.component.html -->
+<div class="table-container">
+  <div class="header">
+    <h2>Grocery List</h2>
+    <button class="add-button" (click)="showGroceryDialog = true">Add Item</button>
+  </div>
+
+  <app-grocery-list
+    [groceries]="groceries"
+    (itemRemoved)="handleItemRemoved($event)">
+  </app-grocery-list>
+
+  <dialog class="groceryDialog" [open]="showGroceryDialog">
+    <h2>Add Grocery Item</h2>
+    <form>
+      <input type="text" [(ngModel)]="groceryItem.name" placeholder="Enter name" required name="name"/>
+      <input type="number" [(ngModel)]="groceryItem.amount" placeholder="Enter amount" required name="amount"/>
+      <select [(ngModel)]="groceryItem.unit" name="unit" required>
+        <option value="" disabled>Select a unit</option>
+        <option *ngFor="let unit of allowedUnits" [value]="unit">{{ unit }}</option>
+      </select>
+    </form>
+
+    <div class="form-actions">
+      <button class="closeButton" (click)="closeDialog()">Close</button>
+      <button type="button" class="submitButton" (click)="submitForm()">Submit</button>
+    </div>
+  </dialog>
+</div>

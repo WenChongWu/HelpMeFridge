@@ -1,28 +1,34 @@
-import { Component, OnInit, Output } from '@angular/core';
-import {NgForOf} from '@angular/common';
-import {RecipeListElementComponent} from '../recipe-list-element/recipe-list-element.component';
+// recipe/recipe-list/recipe-list.component.ts
+import { Component } from '@angular/core';
+import { getRecipes } from '../../../api/recipe_api';
+import { NgFor, NgIf } from '@angular/common';
+import { RecipeListElementComponent } from '../recipe-list-element/recipe-list-element.component';
 
 @Component({
   selector: 'app-recipe-list',
+  standalone: true,
+  imports: [NgFor, RecipeListElementComponent, NgIf],
   templateUrl: './recipe-list.component.html',
-  imports: [
-    NgForOf,
-    RecipeListElementComponent
-  ],
   styleUrls: ['./recipe-list.component.css']
 })
-export class RecipeListComponent implements OnInit {
-  recipes: { name: string; ingredients: string[] }[] = [];
+export class RecipeListComponent {
+  recipes: any[] = [];
+  isLoading = false;
+  errorMessage = '';
 
-  ngOnInit(): void {
-    this.recipes = [
-      { name: 'Spaghetti Bolognese', ingredients: ['Spaghetti', 'Tomato Sauce', 'Ground Beef'] },
-      { name: 'Caesar Salad', ingredients: ['Lettuce', 'Croutons', 'Caesar Dressing'] },
-      { name: 'Banana Pancakes', ingredients: ['Bananas', 'Eggs', 'Flour'] },
-      { name: 'Cheesy Spinach Omelette', ingredients: ['Eggs', 'Spinach', 'Cheese', 'Butter'] },
-      { name: 'Carrot and Cheese Fritters', ingredients: ['Carrot', 'Cheese', 'Flour', 'Eggs'] },
-    ];
+  public async loadRecipes() {
+    this.isLoading = true;
+    this.errorMessage = '';
+
+    try {
+      const response = await getRecipes();
+      console.log(response);
+      this.recipes = response.recipe;
+    } catch (error) {
+      console.error('Failed to load recipes:', error);
+      this.errorMessage = 'Failed to load recipes. Please try again.';
+    } finally {
+      this.isLoading = false;
+    }
   }
-
-
 }

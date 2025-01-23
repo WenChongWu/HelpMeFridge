@@ -1,0 +1,27 @@
+<!-- fridge/fridge-table/fridge-table.component.html -->
+<div class="table-container">
+  <div class="header">
+    <h2>Fridge Overview</h2>
+    <button class="add-button" (click)="showDialog = true">Add Item</button>
+  </div>
+
+  <app-fridge-list [items]="items" (itemRemoved)="handleItemRemoved($event)"></app-fridge-list>
+
+  <dialog class="fridgeDialog" [open]="showDialog">
+    <h2>Add Fridge Item</h2>
+    <form>
+      <input type="text" [(ngModel)]="fridgeItem.name" placeholder="Item name" required name="name">
+      <input type="number" [(ngModel)]="fridgeItem.amount" placeholder="Amount" required name="amount">
+      <select [(ngModel)]="fridgeItem.unit" name="unit" required>
+        <option value="" disabled>Select a unit</option>
+        <option *ngFor="let unit of allowedUnits" [value]="unit">{{ unit }}</option>
+      </select>
+      <input type="date" [(ngModel)]="fridgeItem.expiresAt" required name="expiresAt">
+    </form>
+
+    <div class="form-actions">
+      <button class="closeButton" (click)="closeDialog()">Close</button>
+      <button type="button" class="submitButton" (click)="submitForm()">Submit</button>
+    </div>
+  </dialog>
+</div>

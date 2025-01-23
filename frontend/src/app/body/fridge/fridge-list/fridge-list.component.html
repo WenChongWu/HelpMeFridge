@@ -1,7 +1,10 @@
-<div>
+<!-- fridge/fridge-list/fridge-list.component.html -->
+<div class="list-container">
+  <div *ngIf="!items?.length">No fridge items found</div>
+
   <app-list-item-with-text
-    *ngFor="let item of items; let i = index"
+    *ngFor="let item of items"
     [item]="item"
-    (removeFridgeItemEvent) = "removeFridgeItem(i)">
+    (deleteItemEvent)="itemRemoved.emit($event)">
   </app-list-item-with-text>
 </div>

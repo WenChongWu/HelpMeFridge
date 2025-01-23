@@ -1,0 +1,100 @@
+/* fridge/fridge-table/fridge-table.component.css */
+.table-container {
+  background-color: #f0f1ff;
+  border: 2px solid #bcd4f7;
+  border-radius: 15px;
+  padding: 20px;
+  box-shadow: 2px 2px 8px 2px rgba(0, 0, 0, 0.1);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0;
+}
+
+.add-button {
+  margin: 0 0 10px;
+  color: #ffffff;
+  background-color: #4e5dff;
+  padding: 5px 15px;
+  border: none;
+  cursor: pointer;
+  font-weight: bold;
+  border-radius: 5px;
+  margin-right: 12px;
+  transition: all 0.3s ease;
+}
+
+.add-button:hover {
+  background-color: #3c4bff;
+  box-shadow: 2px 2px 8px 2px rgba(0, 0, 0, 0.1);
+}
+
+.fridgeDialog {
+  background-color: #f0f1ff;
+  border: 2px solid #bcd4f7;
+  border-radius: 15px;
+  box-shadow: 2px 2px 8px 2px rgba(0, 0, 0, 0.1);
+  padding: 20px;
+}
+
+.fridgeDialog form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.fridgeDialog input {
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  box-sizing: border-box;
+}
+
+.fridgeDialog input[type="date"] {
+  cursor: pointer;
+}
+
+.fridgeDialog select {
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  background-color: white;
+  cursor: pointer;
+}
+
+.fridgeDialog option {
+  padding: 5px;
+}
+
+.form-actions {
+  margin-top: 10px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.form-actions button {
+  color: white;
+  background-color: #4e5dff;
+  padding: 8px 15px;
+  border: none;
+  cursor: pointer;
+  font-weight: bold;
+  border-radius: 5px;
+  transition: all 0.3s ease;
+}
+
+.form-actions button:hover {
+  background-color: rgb(60, 75, 240);
+  box-shadow: 2px 2px 8px 2px rgba(0, 0, 0, 0.1);
+}
+
+.form-actions button:active {
+  background-color: rgb(40, 60, 220);
+  opacity: 0.8;
+}

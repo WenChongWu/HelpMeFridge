@@ -1,9 +1,11 @@
-<div>
+<div class="grocery-list-container">
+  <!-- Add debug output -->
+  <div *ngIf="!groceries?.length">No groceries found</div>
+
   <app-list-item-with-button
-    *ngFor="let grocery of groceries; let i = index"
+    *ngFor="let grocery of groceries"
     [grocery]="grocery"
-    (removeGroceryItemEvent)="removeGroceryItem(i)"
-    >
+    (removeGroceryItemEvent)="itemRemoved.emit(grocery._id)"
+    (deleteItemEvent)="itemRemoved.emit($event)">
   </app-list-item-with-button>
 </div>
-

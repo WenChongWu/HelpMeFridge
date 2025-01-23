@@ -1,11 +1,14 @@
-<div class = "listItemWithTextContainer">
-    <span class = "ingredientDescription"> {{item.ingredientName}} - {{item.ingredientAmount}}{{item.ingredientUnit}}</span>
-
-    <button (click) = "removeItemFridge()" class="delete-button" id="deleteButton">
-        <svg class="trash-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
-          <path d="M3 6h18v2H3V6zm2 4v10c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V10H5zm10 10H9V10h6v10zm-3-16c-1.1 0-2-.9-2-2V2h4v2c0 1.1-.9 2-2 2z"/>
-        </svg>
-      </button>
-
-    <span class = "expiryText"> Expires at: {{item.expiryDate}}</span>
+<!-- fridge/list-item-with-text/list-item-with-text.component.html -->
+<div class="listItemContainer">
+  <div class="item-info">
+    <span class="item-name">{{ item.name }} {{ item.amount }}{{ item.unit }}</span>
+    <div class="item-details">
+      <span class="expiry">Expires: {{ item.expiresAt | date }}</span>
+    </div>
+  </div>
+  <button class="delete-button" (click)="deleteItem()">
+    <svg class="delete-icon" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M19,6.41L17.59,5L12,10.59L6.41,5L5,6.41L10.59,12L5,17.59L6.41,19L12,13.41L17.59,19L19,17.59L13.41,12L19,6.41Z"/>
+    </svg>
+  </button>
 </div>

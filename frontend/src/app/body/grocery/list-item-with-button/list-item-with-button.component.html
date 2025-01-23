@@ -1,29 +1,25 @@
-<div class = "listItemWithButtonContainer">
-   <span class = "ingredientDescription"> {{grocery.ingredientName}} - {{grocery.amount}}{{grocery.unit}}</span>
-
-   <button (click) = "removeItemGrocery()" class="delete-button" id="deleteButton">
-      <svg class="trash-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
-        <path d="M3 6h18v2H3V6zm2 4v10c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V10H5zm10 10H9V10h6v10zm-3-16c-1.1 0-2-.9-2-2V2h4v2c0 1.1-.9 2-2 2z"/>
+<!-- grocery/list-item-with-button/list-item-with-button.component.html -->
+<div class="listItemWithButtonContainer">
+  <span class="ingredientDescription">
+    {{ grocery.name }} {{ grocery.amount }}{{ grocery.unit }}
+  </span>
+  <div class="action-buttons">
+    <button class="addToFridgeButton" (click)="showDialog = true">Add To Fridge</button>
+    <button class="delete-button" (click)="deleteItem()">
+      <svg class="delete-icon" viewBox="0 0 24 24">
+        <path fill="currentColor" d="M19,6.41L17.59,5L12,10.59L6.41,5L5,6.41L10.59,12L5,17.59L6.41,19L12,13.41L17.59,19L19,17.59L13.41,12L19,6.41Z"/>
       </svg>
     </button>
-   <button class = "addToFridgeButton" (click)="addToFridge()">Add To Fridge</button>
+  </div>
 
+  <dialog class="dialog" [open]="showDialog">
+    <h2>Add to Fridge</h2>
+    <form>
+      <input type="date" [(ngModel)]="expiryDate" placeholder="Expiry date" required name="date">
+    </form>
+    <div class="form-actions">
+      <button class="closeButton" (click)="closeDialog()">Cancel</button>
+      <button type="button" class="submitButton" (click)="submitAddToFridge()">Add</button>
+    </div>
+  </dialog>
 </div>
-
-
-<dialog #dialogAddToFridge class="dialog">
-
-   <h2>Add grocery item to fridge</h2>
- 
-   <form>
-      <input type="text" #dateGrocery placeholder="Enter expiry date" required />
-   </form>
-   
-   <div class="form-actions">
-     <button class = "closeButton" #closeButtonAddToFridge (click) = "closeAddToFridgeDialog()" class="closeDialog">Close</button>
-     <button type="button" class="submitButton" (click)="submitAddToFridge()">Submit</button>
- 
-   </div>
- 
- </dialog>
- 

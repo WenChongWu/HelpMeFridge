@@ -1,0 +1,27 @@
+componennts
+background-color: #f0f1ff;
+border: 2px solid #bcd4f7;
+border-radius: 15px;
+box-shadow: 2px 2px 8px 2px rgba(0, 0, 0, 0.1);
+// additionally: padding; margin; width; height; display; etc.
+
+button
+color: white;
+background-color: #4e5dff;
+padding: 5px 15px;
+border: none;
+cursor: pointer;
+font-weight: bold;
+border-radius: 5px;
+// additionally: margin; width; height; display; etc.
+
+button:hover
+background-color: rgb(60, 75, 240);
+box-shadow: 2px 2px 8px 2px rgba(0, 0, 0, 0.1);
+transition: all 0.5s;
+
+button:active
+opacity: 0.8;
+background-color: (40, 60, 220);
+
+table background color: #f0f1ff;

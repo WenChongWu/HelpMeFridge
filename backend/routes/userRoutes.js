@@ -1,3 +1,4 @@
+//userRoutes.js
 const express = require('express');
 const { registerUser, loginUser, getUserProfile } = require('../controllers/userController');
 const authenticate = require('../middleware/auth');

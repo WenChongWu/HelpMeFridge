@@ -17,7 +17,7 @@ export async function registerUser(username: string, email: string, password: st
       throw new Error('Failed to register user');
     }
     const responseJSON = await response.json() as registerUserResp;
-    setAuthToken(responseJSON.token);
+    setAuthData(responseJSON.token, responseJSON.user.username, responseJSON.user.email);
     return responseJSON;
   } catch (error) {
     console.error(`Error on registerUser: ${error}`);
@@ -39,7 +39,7 @@ export async function loginUser(email: string, password: string): Promise<loginU
       throw new Error('Failed to login user');
     }
     const responseJSON = await response.json() as registerUserResp;
-    setAuthToken(responseJSON.token);
+    setAuthData(responseJSON.token, responseJSON.user.username, responseJSON.user.email);
     return responseJSON;
   } catch (error) {
     console.error(`Error on loginUser: ${error}`);
@@ -70,22 +70,46 @@ export async function getUserInfo(token: string): Promise<getProfileResp> {
   }
 }
 
-export function getAuthToken(): string {
-  const authToken = localStorage.getItem('authToken');
-  if (!authToken) {
-    console.log('Authentication token is missing. Please log in.');
+function getFromLocalStorage(key: string, errorMessage: string): string {
+  const value = localStorage.getItem(key);
+  if (!value) {
+    console.log(errorMessage);
     return "";
-  } else {
-    return authToken;
   }
+  return value;
 }
 
-export function setAuthToken(token: string): void {
+export function getAuthToken(): string {
+  return getFromLocalStorage(
+    'authToken',
+    'Authentication token is missing. Please log in.'
+  );
+}
+
+export function getUsername(): string {
+  return getFromLocalStorage(
+    'username',
+    'Username is missing. Please log in.'
+  );
+}
+
+export function getEmail(): string {
+  return getFromLocalStorage(
+    'email',
+    'Email is missing. Please log in.'
+  );
+}
+
+export function setAuthData(token: string, username: string, email: string): void {
   localStorage.setItem('authToken', token);
+  localStorage.setItem('username', username);
+  localStorage.setItem('email', email);
 }
 
-export function deleteAuthToken(): void {
+export function deleteAuthData(): void {
   localStorage.removeItem('authToken');
+  localStorage.removeItem('username');
+  localStorage.removeItem('email');
 }
 
 

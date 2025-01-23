@@ -60,6 +60,18 @@
   cursor: pointer;
 }
 
+.fridgeDialog select {
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  background-color: white;
+  cursor: pointer;
+}
+
+.fridgeDialog option {
+  padding: 5px;
+}
+
 .form-actions {
   margin-top: 10px;
   display: flex;

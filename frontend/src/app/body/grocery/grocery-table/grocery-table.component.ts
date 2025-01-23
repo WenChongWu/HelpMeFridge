@@ -1,14 +1,15 @@
 // grocery/grocery-table/grocery-table.component.ts
 import {Component, EventEmitter, OnInit, Output} from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { createItem, getGroceryItemList } from '../../../api/item_api';
+import {createItem, getAllowedUnits, getGroceryItemList} from '../../../api/item_api';
 import { GroceryListComponent } from '../grocery-list/grocery-list.component';
 import { Item } from '../../../api/models/Item';
+import {NgForOf} from '@angular/common';
 
 @Component({
   selector: 'app-grocery-table',
   standalone: true,
-  imports: [FormsModule, GroceryListComponent],
+  imports: [FormsModule, GroceryListComponent, NgForOf],
   templateUrl: './grocery-table.component.html',
   styleUrls: ['./grocery-table.component.css']
 })
@@ -19,9 +20,20 @@ export class GroceryTableComponent implements OnInit {
   showGroceryDialog = false;
   groceryItem = { name: '', amount: 0, unit: '' };
   groceries: Item[] = [];
+  allowedUnits: string[] = [];
 
   async ngOnInit() {
     await this.loadItems();
+    await this.loadAllowedUnits();
+  }
+
+  async loadAllowedUnits() {
+    try {
+      const response = await getAllowedUnits();
+      this.allowedUnits = response.allowedUnits;
+    } catch (error) {
+      console.error('Failed to load allowed units:', error);
+    }
   }
 
   async loadItems() {

@@ -99,7 +99,7 @@ export async function getFridgeItemList(): Promise<groceryItemListResp> {
 
 export async function getAllowedUnits(): Promise<allowedUnitsResp> {
   const token = getAuthToken();
-  const url = `${base_url}/item/allowedUnits`;
+  const url = `${base_url}/item/units`;
   const options: RequestInit = {
     method: 'GET',
     headers: {

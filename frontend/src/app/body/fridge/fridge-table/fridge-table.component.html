@@ -12,7 +12,10 @@
     <form>
       <input type="text" [(ngModel)]="fridgeItem.name" placeholder="Item name" required name="name">
       <input type="number" [(ngModel)]="fridgeItem.amount" placeholder="Amount" required name="amount">
-      <input type="text" [(ngModel)]="fridgeItem.unit" placeholder="Unit" required name="unit">
+      <select [(ngModel)]="fridgeItem.unit" name="unit" required>
+        <option value="" disabled>Select a unit</option>
+        <option *ngFor="let unit of allowedUnits" [value]="unit">{{ unit }}</option>
+      </select>
       <input type="date" [(ngModel)]="fridgeItem.expiresAt" required name="expiresAt">
     </form>
 

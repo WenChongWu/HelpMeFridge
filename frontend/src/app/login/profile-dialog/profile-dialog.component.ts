@@ -3,7 +3,7 @@ import { Component, Input, Output, EventEmitter, AfterViewInit } from '@angular/
 import { FormsModule } from '@angular/forms';
 import { MatIcon } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
-import { loginUser, registerUser, setAuthToken } from '../../api/user_api';
+import { loginUser, registerUser, setAuthData } from '../../api/user_api';
 
 @Component({
   selector: 'app-profile-dialog',
@@ -65,7 +65,7 @@ export class ProfileDialogComponent implements AfterViewInit {
     if (response.message === "Login successful") {
       console.log("Login successful");
       if(response.token) {
-        setAuthToken(response.token);
+        setAuthData(response.token, response.user.username, response.user.email);
       }
       this.logindialog?.close();
       window.location.reload();
@@ -78,7 +78,7 @@ export class ProfileDialogComponent implements AfterViewInit {
     let response = await registerUser(this.user.username, this.user.email, this.user.password);
     console.log(response);
     if(response && response.token) {
-      setAuthToken(response.token);
+      setAuthData(response.token, response.user.username, response.user.email);
       this.registerdialog?.close();
       window.location.reload();
     } else {

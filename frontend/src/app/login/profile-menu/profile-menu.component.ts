@@ -1,19 +1,24 @@
-// profile-menu.component.ts
-import { Component, HostListener } from '@angular/core';
+import { Component, HostListener, OnInit } from '@angular/core';
 import { MatIcon } from '@angular/material/icon';
 import { NgIf } from '@angular/common';
+import {deleteAuthData, getEmail, getUsername} from '../../api/user_api';
 
-import { deleteAuthToken } from '../../api/user_api';
 @Component({
   selector: 'app-profile-menu',
   templateUrl: './profile-menu.component.html',
   styleUrls: ['./profile-menu.component.css'],
   imports: [MatIcon, NgIf],
 })
-export class ProfileMenuComponent {
-
-  user: { username: string; email: string } = {username: 'maxmustermann', email: 'maxmustermann@gmail.com'};
+export class ProfileMenuComponent implements OnInit {
+  user: { username: string; email: string } = { username: '', email: '' };
   isMenuVisible: boolean = false;
+
+  ngOnInit(): void {
+    this.user = {
+      username: getUsername() || 'No username available',
+      email: getEmail() || 'No email available'
+    };
+  }
 
   toggleMenu(): void {
     this.isMenuVisible = !this.isMenuVisible;
@@ -31,7 +36,7 @@ export class ProfileMenuComponent {
   }
 
   logout(): void {
-    deleteAuthToken();
+    deleteAuthData();
     window.location.reload();
   }
 }

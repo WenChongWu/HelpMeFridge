@@ -1,15 +1,20 @@
 // recipe_api.ts
 import { RecipeList } from './models/Recipe';
 import { base_url } from './base_api';
+import {getAuthToken} from './user_api';
 
 // ! In the model there is a typo in the response
 
 export async function getRecipes(): Promise<RecipeList> {
-  return demoRecipeList;
+  //return demoRecipeList;
+  const token = getAuthToken();
   const url = `${base_url}/recipes`;
   const options: RequestInit = {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    headers: {
+      'Content-Type': 'application/json',
+      'Authorization': `Bearer ${token}`
+    }
   }
 
   try {

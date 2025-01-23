@@ -15,7 +15,10 @@
     <form>
       <input type="text" [(ngModel)]="groceryItem.name" placeholder="Enter name" required name="name"/>
       <input type="number" [(ngModel)]="groceryItem.amount" placeholder="Enter amount" required name="amount"/>
-      <input type="text" [(ngModel)]="groceryItem.unit" placeholder="Enter unit" required name="unit"/>
+      <select [(ngModel)]="groceryItem.unit" name="unit" required>
+        <option value="" disabled>Select a unit</option>
+        <option *ngFor="let unit of allowedUnits" [value]="unit">{{ unit }}</option>
+      </select>
     </form>
 
     <div class="form-actions">

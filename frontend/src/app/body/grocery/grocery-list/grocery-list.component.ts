@@ -18,8 +18,4 @@ export class GroceryListComponent {
   onItemRemoved(event: string | void) {
     this.itemRemoved.emit(event);
   }
-
-  removeGroceryItem(index: number): void {
-    this.groceries.splice(index, 1);  // Remove the grocery item at the given index
-  }
 }

@@ -1,0 +1,45 @@
+Anforderungen: 
+Projektidee und -ergebnis
+Zielgruppe und Usecase
+Umgesetzte Features
+Eingesetzte Technologien
+Ausblick und mögliche Erweiterungen
+
+Videolänge 4-5 Minuten
+
+
+// Kann man kürzer halten
+
+Projektidee und -ergebnis: 
+HelpMeFridge ist eine Applikation, die dir hilft deinen Kühlschrank/Lebensmittellager zu digitalisieren. 
+Beim Einkaufen kannst man sehen, welche Lebensmittel bei sich noch Zuhause liegen. 
+HelpMeFridge bietet zusätzlich noch die Funktion eine Einkaufliste zu erstellen und Lebensmittel aus der Einkaufsliste direkt zum eigenen Kühlschrank/Lebensmittellager zu schieben. 
+Und für den Fall, dass man nicht weiß, was man kochen will hat HelpMeFridge auch eine Lösung. 
+Für jeden Benutzer werden spezifisch anhand der Lebensmittel, die dieser im Kühlschrank hat Rezepte vorgeschlagen.
+
+
+
+Zielgruppe und Usecases: 
+So, für wen ist also HelpMeFridge gedacht? 
+Kochlaien und Hochbeschäftigte Menschen sind da genau die Zielgruppen, die HelpMeFridge ansprechen will. 
+Dazu Menschen, die offen für digitale Lösung sind und/oder ihren Alltag digitalisieren wollen, sind hier unter anderem auch das primäre Ziel. 
+Des Weiteren spielt der Nachhaltikeitsaspekt heutzutage eine immere größere Rolle. Die App hilft dir dabei zu tracken, wann gewisse Lebensmittel ablaufen. 
+Und genau das, kann dem Geldbeutel gut tun, denn HelpMeFridge hilft dir damit, weniger Lebensmittel zu verschwenden.
+
+Diese beschriebene Bild der Nutzer trifft vor allem auf Studierende zu, aber natürlich auch allen anderen die dieses Bild zutrifft. 
+
+Unsere Applikation HelpMeFridge würde mithilfe des MEAN-Stacks entwickelt. 
+Wobei MongoDB für die Datenbank da ist, Node.js und Express.js für das Backend und im Frontend Angular verwendet wurde. Weiterhin wurde für das Responsvität Bootstrap verwendet. 
+
+
+Nun zeigen wir euch ein Beispiel, indem noch alle Features genau sieht: 
+
+Auf der Startseite wird man sofort auf die Benefits unsere Applikation angesprochen. Starten wir mit der Registrierung eines Users. ...
+Jetzt ist es dem User möglich sich anzumelden. ... Wir fügen unserem Kühlschrank jetzt exemplarisch ein paar Lebensmittel hinzu, dabei müssen wir unter anderem auch ein Ablaufdatum angeben ... 
+Und siehe da, es werden auch schon sofort Rezepte vorgeschlagen. 
+Nun wollen wir auch etwas in unserer Einkaufliste einfügen ... Wenn wir nun etwas eingekauft haben, dann wollen wir das natürlich auch in den Kühlschrank schieben ... 
+
+Ausblick, mögliche Erweiterungen: 
+Was könnte man verbessern und/oder hinzufügen? Wir könnnten unsere einzelnen Features mehr miteinander noch mehr verknüpfen und allgemain mit Verbesserungen, die dazu beitragen,
+dass das Nutzen der Applikation sich weniger wie eine Last anfühlt, und sich viel mehr nach einen großen Qualitiy of Life Change anfühlt. 
+Zusätzlich gibt es noch die Option Userübergreifende Features zu entwickeln, beispielsweise könnte man einen geteilten Kühlschrank in einer WG integrieren, die über mehrere User zugänglich sind. 

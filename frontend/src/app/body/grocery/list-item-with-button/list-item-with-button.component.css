@@ -126,14 +126,47 @@
 }
 
 .closeButton {
-  background-color: #f0f1ff;
-  color: #4e5dff;
-  border: 1px solid #bcd4f7;
+  color: white;
+  background-color: #4e5dff;
+  padding: 5px 15px;
+  border: none;
+  cursor: pointer;
+  font-weight: bold;
+  border-radius: 5px;
+  display: flex-start;
+}
+
+.closeButton:hover {
+  background-color: rgb(60, 75, 240);
+  box-shadow: 2px 2px 8px 2px rgba(0, 0, 0, 0.1);
+  transition: all 0.5s;
+}
+
+.closeButton:active {
+  opacity: 0.8;
+  background-color: (40, 60, 220);
 }
 
 .submitButton {
-  background-color: #5664f5;
   color: white;
+  background-color: #4e5dff;
+  padding: 5px 15px;
+  border: none;
+  cursor: pointer;
+  font-weight: bold;
+  border-radius: 5px;
+  display: flex-end; 
+}
+
+.submitButton:hover {
+  background-color: rgb(60, 75, 240);
+  box-shadow: 2px 2px 8px 2px rgba(0, 0, 0, 0.1);
+  transition: all 0.5s;
+}
+
+.submitButton:active {
+  opacity: 0.8;
+  background-color: (40, 60, 220);
 }
 
 .form-actions button {
@@ -147,4 +180,9 @@
 .form-actions button:hover {
   transform: translateY(-1px);
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+.dialog{
+  background-color: #f0f1ff;
+  padding: 20px;
 }

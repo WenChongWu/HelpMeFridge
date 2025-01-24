@@ -1,11 +1,13 @@
 <!-- recipe/recipe-list-element/recipe-list-element.component.html -->
 <div class="recipe-card">
   <div class="recipe-header">
-    <h5>{{ recipe.recipeName }}</h5>
+    <div class="recipe-content">
+    <h6>{{ recipe.recipeName }}</h6>
+    <span class="ingredients-preview">
+      {{ recipe.IngredientsName | slice:0:30 }}{{ recipe.IngredientsName.length > 30 ? '...' : '' }}
+    </span>
+    </div>
     <div class="recipe-meta">
-      <span class="ingredients-preview">
-        {{ recipe.IngredientsName | slice:0:30 }}{{ recipe.IngredientsName.length > 30 ? '...' : '' }}
-      </span>
       <button class="details-button" (click)="showDialog = true">
         Show Recipe
       </button>
@@ -14,7 +16,7 @@
 
   <dialog class="recipe-dialog" [open]="showDialog">
     <div class="dialog-content">
-      <h2>{{ recipe.recipeName }} - {{ recipe.recipeName }}</h2>
+      <h2>{{ recipe.recipeName }}</h2>
 
       <div class="ingredients-section">
         <h3>Ingredients:</h3>

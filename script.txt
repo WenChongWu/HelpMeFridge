@@ -11,7 +11,7 @@ Videolänge 4-5 Minuten
 // Kann man kürzer halten
 
 Projektidee und -ergebnis: 
-HelpMeFridge ist eine Applikation, die dir hilft deinen Kühlschrank/Lebensmittellager zu digitalisieren. 
+HelpMeFridge ist eine Applikation, die dir hilft deinen Kühlschrank/Lebensmittellager zu digitalisieren.
 Beim Einkaufen kannst man sehen, welche Lebensmittel bei sich noch Zuhause liegen. 
 HelpMeFridge bietet zusätzlich noch die Funktion eine Einkaufliste zu erstellen und Lebensmittel aus der Einkaufsliste direkt zum eigenen Kühlschrank/Lebensmittellager zu schieben. 
 Und für den Fall, dass man nicht weiß, was man kochen will hat HelpMeFridge auch eine Lösung. 
@@ -40,6 +40,18 @@ Und siehe da, es werden auch schon sofort Rezepte vorgeschlagen.
 Nun wollen wir auch etwas in unserer Einkaufliste einfügen ... Wenn wir nun etwas eingekauft haben, dann wollen wir das natürlich auch in den Kühlschrank schieben ... 
 
 Ausblick, mögliche Erweiterungen: 
-Was könnte man verbessern und/oder hinzufügen? Wir könnnten unsere einzelnen Features mehr miteinander noch mehr verknüpfen und allgemain mit Verbesserungen, die dazu beitragen,
-dass das Nutzen der Applikation sich weniger wie eine Last anfühlt, und sich viel mehr nach einen großen Qualitiy of Life Change anfühlt. 
-Zusätzlich gibt es noch die Option Userübergreifende Features zu entwickeln, beispielsweise könnte man einen geteilten Kühlschrank in einer WG integrieren, die über mehrere User zugänglich sind. 
+Was könnte man verbessern und/oder hinzufügen? Wir könnnten unsere einzelnen Features mehr miteinander 
+noch mehr verknüpfen und allgemein mit Verbesserungen, die dazu beitragen,
+dass das Nutzen der Applikation sich weniger wie eine Last anfühlt, 
+und sich viel mehr nach einen großen Qualitiy of Life Change anfühlt. 
+Zusätzlich gibt es noch die Option Userübergreifende Features zu entwickeln, 
+beispielsweise könnte man einen geteilten Kühlschrank in einer WG integrieren, die über mehrere User zugänglich sind. 
+
+Die Features, die wir uns vorgenommen haben, haben wir alle implementiert.
+Was könnte man jetzt noch verbessern und/oder hinzufügen? 
+Wir könnten erstmal unseren Rezepte von einer besseren Rezept API holen, um konstantere und bessere Ergebnisse zu bekommen. 
+Zusätzlich könnte man noch eine Option für Rezeptsharing einbauen. 
+Des Weiteren könnte man auch andere Userübergreifende Features entwickeln, beispielsweise Support mehrerer Kühlschränke für z.B. WGs,
+wo man sich einen Kühleschrank teilen kann. 
+Ansonsten könnte man sich noch überlegen, komplett neue Features zu entwickeln (z.B. exportieren von Makros in Gesundheitapps). 
+

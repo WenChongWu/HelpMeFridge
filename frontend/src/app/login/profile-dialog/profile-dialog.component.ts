@@ -21,12 +21,6 @@ export class ProfileDialogComponent implements AfterViewInit {
   closeLoginDialog: HTMLElement | null = null;
   closeRegisterDialog: HTMLElement | null = null;
 
-  @Input() label: string = 'Login';
-  @Output() buttonClick = new EventEmitter<void>();
-
-  handleClick() {
-    this.buttonClick.emit();
-  }
 
   ngAfterViewInit() {
     this.logindialog = document.getElementById('login-dialog') as HTMLDialogElement;
@@ -59,14 +53,10 @@ export class ProfileDialogComponent implements AfterViewInit {
   }
 
   async login() {
-    console.log(this.user.email, this.user.password);
     let response = await loginUser(this.user.email, this.user.password);
     console.log(response);
     if (response.message === "Login successful") {
       console.log("Login successful");
-      if(response.token) {
-        setAuthData(response.token, response.user.username, response.user.email);
-      }
       this.logindialog?.close();
       window.location.reload();
     } else {
@@ -78,7 +68,6 @@ export class ProfileDialogComponent implements AfterViewInit {
     let response = await registerUser(this.user.username, this.user.email, this.user.password);
     console.log(response);
     if(response && response.token) {
-      setAuthData(response.token, response.user.username, response.user.email);
       this.registerdialog?.close();
       window.location.reload();
     } else {

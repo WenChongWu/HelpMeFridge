@@ -1,11 +1,11 @@
 <!-- profile-dialog.component.ts -->
 
-<button id="openDialog" (click)="handleClick()">
+<button id="openDialog">
   <mat-icon class="profile-icon">account_circle</mat-icon>
 </button>
 
 <!-- LOGIN> -->
-<dialog id="login-dialog" aria-labelledby="dialog-title" aria-describedby="dialog-description">
+<dialog id="login-dialog">
   <h1 id="dialog-title">Login</h1>
   <p id="dialog-description">Please enter your credentials to login or register.</p>
 
@@ -37,7 +37,7 @@
         <button
           id="open-register-dialog"
           type="button"
-          (click)="handleClick(); logindialog?.close()"> Register</button>
+          (click)="logindialog?.close( )"> Register</button>
         <!-- Submit button triggers form submission -->
         <button
           id="login-btn"
@@ -50,7 +50,7 @@
 
 
 <!-- REGISTER> -->
-<dialog id="register-dialog" aria-labelledby="dialog-title" aria-describedby="dialog-description">
+<dialog id="register-dialog">
   <h1 id="dialog-title">Register</h1>
   <p id="dialog-description">Please enter your credentials for registration.</p>
 

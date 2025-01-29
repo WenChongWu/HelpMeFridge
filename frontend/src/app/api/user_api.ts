@@ -59,7 +59,7 @@ export async function getUserInfo(token: string): Promise<getProfileResp> {
   }
 
   try {
-    const response = await fetch(url);
+    const response = await fetch(url, options);
     if (!response.ok) {
       throw new Error('Failed to get user info');
     }

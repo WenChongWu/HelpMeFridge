@@ -3,7 +3,6 @@ import { RecipeList } from './models/Recipe';
 import { base_url } from './base_api';
 import {getAuthToken} from './user_api';
 
-// ! In the model there is a typo in the response
 
 export async function getRecipes(): Promise<RecipeList> {
   //return demoRecipeList;

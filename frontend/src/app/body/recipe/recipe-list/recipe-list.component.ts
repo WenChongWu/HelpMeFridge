@@ -22,7 +22,6 @@ export class RecipeListComponent {
 
     try {
       const response = await getRecipes();
-      console.log(response);
       this.recipes = response.recipe;
     } catch (error) {
       console.error('Failed to load recipes:', error);

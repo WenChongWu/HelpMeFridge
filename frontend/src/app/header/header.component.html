@@ -4,9 +4,9 @@
   <span class="spacer"></span>
   <div class="profile-button">
     <!-- If isLoggedIn is true => show the menu, else => show the dialog -->
-    <ng-container *ngIf="isLoggedIn; else dialogLink">
+    <div *ngIf="isLoggedIn; else dialogLink">
       <app-profile-menu></app-profile-menu>
-    </ng-container>
+    </div>
 
     <ng-template #dialogLink>
       <app-profile-dialog></app-profile-dialog>
